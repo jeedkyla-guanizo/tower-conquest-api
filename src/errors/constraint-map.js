@@ -57,5 +57,17 @@ module.exports = {
     status: 409,
     code: 'QUESTION_SET_IN_USE',
     message: 'This question set is used in a game and cannot be deleted.'
+  },
+  
+    users_school_id_key: {
+    status: 409,
+    code: 'SCHOOL_ID_EXISTS',
+    message: 'School ID is already registered.'
+  },
+
+  users_email_key: {
+    status: 409,
+    code: 'EMAIL_EXISTS',
+    message: 'Email is already registered.'
   }
 };
