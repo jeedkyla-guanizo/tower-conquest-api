@@ -1,4 +1,3 @@
-
 module.exports = (sequelize, DataTypes) => {
   const GameSession = sequelize.define(
     'GameSession',
@@ -35,6 +34,10 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.INTEGER,
         allowNull: false,
         defaultValue: 100
+      },
+      ended_at: {
+        type: DataTypes.DATE,
+        allowNull: true
       }
     },
     {

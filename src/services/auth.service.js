@@ -32,13 +32,12 @@ async function register(data) {
   const passwordHash = await password.hash(data.password);
 
   const user = await userRepository.create({
-    username: data.username,
-    school_id: data.school_id,
-    full_name: data.full_name,
-    email: data.email,
-    password_hash: passwordHash,
-  });
-
+  username: data.username || data.school_id,
+  school_id: data.school_id,
+  full_name: data.full_name,
+  email: data.email,
+  password_hash: passwordHash,
+});
   return {
     user: toJson(user),
   };

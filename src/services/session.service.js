@@ -35,7 +35,6 @@ async function create(user, questionSetId) {
   });
 }
 
-
 async function get(code) {
   const session = await sessionRepository.findByCode(code);
 
@@ -66,7 +65,13 @@ async function updateStatus(code, status, user) {
     );
   }
 
-  return sessionRepository.update(session, { status });
+  const changes = { status };
+
+  if (status === 'CLOSED') {
+    changes.ended_at = new Date();
+  }
+
+  return sessionRepository.update(session, changes);
 }
 
 module.exports = {

@@ -1,31 +1,56 @@
-# User guide: [Your Game Title] API
+# User Guide: Tower Conquest API
 
-How each kind of user works with the API. Base URL: [your live address]/api/v1. Every endpoint can be tried in Swagger UI at `/docs/`.
+This guide explains how players, hosts, and admins use the Tower Conquest API.
+
+**Base URL:** `http://localhost:3001/api/v1`
+
+The API documentation can be viewed through Swagger UI at `/docs/`.
 
 ## Players
 
-1. [Your step: create an account]
-2. [Your step: log in and keep the token]
-3. [Your step: join a game; what happens on a rejoin]
-4. [Your step: how a player plays your game]
-5. [Your step: the leaderboard or progress]
+1. **Create an account:** Send a POST request to `/auth/register` with the required account information.
+2. **Log in:** Send a POST request to `/auth/login` to access your account and receive an authentication token.
+3. **View your account:** Use GET `/auth/me` to check your authenticated user information.
+4. **Join a game:** Send a POST request to `/sessions/:code/players` using the session join code.
+5. **View players:** Use GET `/sessions/:code/players` to see the players who joined the session.
 
-[Your description: when a player counts as having completed a game.]
+Players can use their account to join a game session. Their progress and scores are stored through the player and session data supported by the API.
 
 ## Hosts
 
-1. [Your step: prepare the content of a game]
-2. [Your step: start a game and show the code]
-3. [Your step: run the game to the end]
+1. **Prepare question sets:** Use the question-set endpoints to create, view, update, and delete question sets.
+2. **Create a game session:** Send a POST request to `/sessions` with the required question-set information.
+3. **Share the join code:** Give players the session code so they can join the game.
+4. **Manage the session:** Use PATCH `/sessions/:code` to update the session status.
+5. **View the session:** Use GET `/sessions/:code` to retrieve session information.
+
+Hosts and admins are allowed to manage question sets and create or update game sessions.
 
 ## Admins
 
-[Your description: managing accounts and roles; the first admin on a new server.]
+Admins can manage user accounts and roles.
+
+- GET `/users` – View the list of users.
+- PATCH `/users/:id/role` – Update a user's role.
+
+Admin-only routes require an authenticated account with the ADMIN role.
 
 ## The Library Game Hub
 
-[Your description: GET /results with X-Hub-Key, ?since=, what each game lists.]
+The Library Game Hub can retrieve game results through:
 
-## When something goes wrong
+- GET `/results`
+- Required header: `X-Hub-Key`
+- Optional query parameter: `since`
 
-[Your description: the error format, and the codes a user of your game is most likely to meet.]
+The `X-Hub-Key` header is used to authorize access to the results endpoint. The `since` parameter can be used to request results from a specified point in time. The exact response fields should be checked in the API documentation.
+
+## When Something Goes Wrong
+
+The API returns error responses when a request is invalid, unauthorized, or cannot be completed.
+
+Common problems include:
+
+- **400 Bad Request:** The submitted information is missing or invalid.
+- **401 Unauthorized:** The request does not have valid authentication.
+- **403

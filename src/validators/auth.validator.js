@@ -4,11 +4,12 @@ const { badRequest } = require('../errors/app-error');
 
 const register = [
   body('username')
-    .isString()
-    .trim()
-    .notEmpty()
-    .withMessage('Username is required.'),
-
+  .optional()
+  .isString()
+  .trim()
+  .notEmpty()
+  .withMessage('Username must not be empty.'),
+  
   body('school_id')
     .isString()
     .trim()
