@@ -1,261 +1,647 @@
 {
   "info": {
+    "_collection_link": "https://go.postman.co/collection/58978429-551980aa-15c8-4993-9d8d-47ef365f1b4a?source=collection_link",
+    "_exporter_id": "58978429",
     "_postman_id": "551980aa-15c8-4993-9d8d-47ef365f1b4a",
     "name": "Tower Conquest API - Week 11",
-    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "58978429",
-    "_collection_link": "https://go.postman.co/collection/58978429-551980aa-15c8-4993-9d8d-47ef365f1b4a?source=collection_link"
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "Module  1- Question Set",
       "item": [
         {
+          "name": "04 - Register – 201",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"school_id\": \"TC00111\",\r\n  \"full_name\": \"Test Player 08\",\r\n  \"email\": \"testplayer02@cs3111.test\",\r\n  \"password\": \"PlayerTest111\"\r\n}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/auth/register"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set(\"playerToken\", pm.response.json().token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "03 - Player Login",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"school_id\": \"TC00111\",\r\n  \"password\": \"PlayerTest111\"\r\n}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/auth/login"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Register – 201 Copy",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"school_id\": \"TC00112\",\r\n  \"full_name\": \"Test Player 09\",\r\n  \"email\": \"testplayer02@cs322.test\",\r\n  \"password\": \"PlayerTest112\"\r\n}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/auth/register"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set(\"secondPlayerToken\", pm.response.json().token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "03 - Second Player Login",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"school_id\": \"TC00112\",\r\n  \"password\": \"PlayerTest112\"\r\n}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/auth/login"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set(\"adminToken\", pm.response.json().token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "02 - Admin Login",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"school_id\": \"TC-ADMIN-0001\",\r\n  \"password\": \"admin23232323\"\r\n}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/auth/login"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "01 - Host Login",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"school_id\": \"2099-0004\",\r\n  \"password\": \"kyy212121\"\r\n}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/auth/login"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.collectionVariables.set(\"secondHostToken\", pm.response.json().token);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "01 - Second Host Login",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"school_id\": \"TC00003\",\r\n  \"password\": \"kyy212121\"\r\n}"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/auth/login"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "Log in (run this folder first)"
+    },
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status is 201\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(\"setId\", pm.response.json().set_id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
           "name": "01 - Create Tower Conquest Set (201)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"status is 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.collectionVariables.set(\"setId\", pm.response.json().set_id);"
-                ]
-              }
-            }
-          ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "2099-0004"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"title\": \"Tower Conquest Test\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"title\": \"Tower Conquest Test\"\r\n}"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "2099-0004"
+              }
+            ],
+            "method": "POST",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets"
             }
           },
           "response": []
         },
         {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
           "name": "02 - Invalid Tower Set Details (400)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"status is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
-                ]
-              }
-            }
-          ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "2099-0004"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"title\": \"TC\",\r\n  \"subject\": 123\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"title\": \"TC\",\r\n  \"subject\": 123\r\n}"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "2099-0004"
+              }
+            ],
+            "method": "POST",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets"
             }
           },
           "response": []
         },
         {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"status is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"error is INVALID_JSON\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"INVALID_JSON\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
           "name": "03 - Broken JSON Request (400)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"status is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});\r\n\r\npm.test(\"error is INVALID_JSON\", function () {\r\n    pm.expect(pm.response.json().error.code).to.eql(\"INVALID_JSON\");\r\n});"
-                ]
-              }
-            }
-          ],
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "2099-0004"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"title\": \"Broken Tower Set\",\r\n  \"subject\":",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"title\": \"Broken Tower Set\",\r\n  \"subject\":"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "2099-0004"
+              }
+            ],
+            "method": "POST",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets"
             }
           },
           "response": []
         },
         {
-          "name": "04 - Access Without Account (401)",
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
                   "pm.test(\"status is 401\", function () {\r\n    pm.response.to.have.status(401);\r\n});\r\n\r\npm.test(\"error is AUTH_REQUIRED\", function () {\r\n    pm.expect(pm.response.json().error.code).to.eql(\"AUTH_REQUIRED\");\r\n});"
-                ]
+                ],
+                "type": "text/javascript"
               }
             }
           ],
+          "name": "04 - Access Without Account (401)",
           "request": {
-            "method": "GET",
             "header": [
               {
+                "disabled": true,
                 "key": "X-Demo-User",
-                "value": "",
-                "disabled": true
+                "value": ""
               }
             ],
+            "method": "GET",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets"
             }
           },
           "response": []
         },
         {
-          "name": "05 – The Wrong Role (403)",
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status is 403\", function () {\r\n    pm.response.to.have.status(403);\r\n});\r\n\r\npm.test(\"error is FORBIDDEN\", function () {\r\n    pm.expect(pm.response.json().error.code).to.eql(\"FORBIDDEN\");\r\n});"
-                ]
+                  "pm.test(\"status is 403\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "pm.test(\"error is FORBIDDEN\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"FORBIDDEN\");",
+                  "});"
+                ],
+                "type": "text/javascript"
               }
             }
           ],
+          "name": "05 – The Wrong Role (403)",
           "request": {
-            "method": "GET",
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{playerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "header": [
               {
+                "disabled": true,
                 "key": "X-Demo-User",
                 "value": "TC00001"
               }
             ],
+            "method": "GET",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets"
             }
           },
           "response": []
         },
         {
-          "name": "06 – View List (200)",
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
-                ]
+                  "pm.test(\"status is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
               }
             }
           ],
+          "name": "06 – View List (200)",
           "request": {
-            "method": "GET",
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "header": [
               {
+                "disabled": true,
                 "key": "X-Demo-User",
                 "value": "2099-0004"
               }
             ],
+            "method": "GET",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets"
             }
           },
           "response": []
@@ -263,332 +649,440 @@
         {
           "name": "07 – View One (200)",
           "request": {
-            "method": "GET",
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "header": [
               {
+                "disabled": true,
                 "key": "X-Demo-User",
                 "value": "2099-0004"
               }
             ],
+            "method": "GET",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/1",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets",
-                "1"
-              ]
+                "{{setId}}"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/{{setId}}"
             }
           },
           "response": []
         },
         {
-          "name": "08 – Not Found (404)",
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
-                  "pm.test('status is 404', function () {\r\n    pm.response.to.have.status(404);\r\n});\r\n\r\npm.test('error is QUESTION_SET_NOT_FOUND', function () {\r\n    pm.expect(pm.response.json().error.code)\r\n        .to.eql('QUESTION_SET_NOT_FOUND');\r\n});"
-                ]
+                  "pm.test('status is 404', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test('error is QUESTION_SET_NOT_FOUND', function () {",
+                  "    pm.expect(pm.response.json().error.code)",
+                  "        .to.eql('QUESTION_SET_NOT_FOUND');",
+                  "});"
+                ],
+                "type": "text/javascript"
               }
             }
           ],
+          "name": "08 – Not Found (404)",
           "request": {
-            "method": "GET",
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "header": [
               {
+                "disabled": true,
                 "key": "X-Demo-User",
                 "value": "2099-0004"
               }
             ],
+            "method": "GET",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/9999",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets",
                 "9999"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/9999"
             }
           },
           "response": []
         },
         {
-          "name": "09 – Invalid ID (400)",
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
-                ]
+                  "pm.test(\"status is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
               }
             }
           ],
+          "name": "09 – Invalid ID (400)",
           "request": {
-            "method": "GET",
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "header": [
               {
+                "disabled": true,
                 "key": "X-Demo-User",
                 "value": "2099-0004"
               }
             ],
+            "method": "GET",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/abc",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets",
                 "abc"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/abc"
             }
           },
           "response": []
         },
         {
-          "name": "10 – Update Question Set (200)",
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status is 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});"
-                ]
+                  "pm.test(\"status is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
               }
             }
           ],
+          "name": "10 – Update Question Set (200)",
           "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "2099-0004"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"title\": \"Tower Conquest Updated\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"title\": \"Tower Conquest Updated\"\r\n}"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "2099-0004"
+              }
+            ],
+            "method": "PATCH",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/{{setId}}",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets",
                 "{{setId}}"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/{{setId}}"
             }
           },
           "response": []
         },
         {
-          "name": "11 – Update Another Host's Set (403)",
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status is 403\", function () {\r\n    pm.response.to.have.status(403);\r\n});\r\n\r\npm.test(\"error is FORBIDDEN\", function () {\r\n    pm.expect(pm.response.json().error.code).to.eql(\"FORBIDDEN\");\r\n});"
-                ]
+                  "pm.test(\"status is 403\", function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});",
+                  "",
+                  "pm.test(\"error is FORBIDDEN\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"FORBIDDEN\");",
+                  "});"
+                ],
+                "type": "text/javascript"
               }
             }
           ],
+          "name": "11 – Update Another Host's Set (403)",
           "request": {
-            "method": "PATCH",
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{secondHostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"title\": \"Second Host Attempt\"\r\n}"
+            },
             "header": [
               {
+                "disabled": true,
                 "key": "X-Demo-User",
                 "value": "TC00003"
               }
             ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n  \"title\": \"Second Host Attempt\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
+            "method": "PATCH",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/{{setId}}",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets",
                 "{{setId}}"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/{{setId}}"
             }
           },
           "response": []
         },
         {
-          "name": "12 – Empty Update (400)",
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status is 400\", function () {\r\n    pm.response.to.have.status(400);\r\n});"
-                ]
+                  "pm.test(\"status is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
               }
             }
           ],
+          "name": "12 – Empty Update (400)",
           "request": {
-            "method": "PATCH",
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{}"
+            },
             "header": [
               {
+                "disabled": true,
                 "key": "X-Demo-User",
                 "value": "2099-0004"
               }
             ],
-            "body": {
-              "mode": "raw",
-              "raw": "{}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
+            "method": "PATCH",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/{{setId}}",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets",
                 "{{setId}}"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/{{setId}}"
             }
           },
           "response": []
         },
         {
-          "name": "13 – Delete Question Set (204)",
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
-                  "pm.test(\"status is 204\", function () {\r\n    pm.response.to.have.status(204);\r\n});"
-                ]
+                  "pm.test(\"status is 204\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ],
+                "type": "text/javascript"
               }
             }
           ],
+          "name": "13 – Delete Question Set (204)",
           "request": {
-            "method": "DELETE",
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "header": [
               {
                 "key": "X-Demo-User",
                 "value": "{{host}}"
               }
             ],
+            "method": "DELETE",
             "url": {
-              "raw": "http://localhost:3001/api/v1/question-sets/{{setId}}",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "question-sets",
                 "{{setId}}"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/{{setId}}"
             }
           },
           "response": []
         }
-      ]
+      ],
+      "name": "Module  1- Question Set"
     },
     {
-      "name": "Module 2 - Session and Player",
       "item": [
         {
-          "name": "01 - Host Starts a Game (201)",
           "event": [
             {
               "listen": "test",
               "script": {
-                "type": "text/javascript",
                 "exec": [
                   "pm.collectionVariables.set(\"code\", pm.response.json().data.join_code);"
-                ]
+                ],
+                "type": "text/javascript"
               }
             }
           ],
+          "name": "01 - Host Starts a Game (201)",
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "2099-0004"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"question_set_id\": 3\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"question_set_id\": 1\r\n}"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "2099-0004"
+              }
+            ],
+            "method": "POST",
             "url": {
-              "raw": "http://localhost:3001/api/v1/sessions",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "sessions"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions"
             }
           },
           "response": []
@@ -596,34 +1090,45 @@
         {
           "name": "02 - A player tries to start a game (403)",
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "TC00001"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{playerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"question_set_id\": 3\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"question_set_id\": 3\r\n}"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "TC00001"
+              }
+            ],
+            "method": "POST",
             "url": {
-              "raw": "http://localhost:3001/api/v1/sessions",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "sessions"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions"
             }
           },
           "response": []
@@ -631,21 +1136,21 @@
         {
           "name": "03 - Read the game (200)",
           "request": {
-            "method": "GET",
             "header": [],
+            "method": "GET",
             "url": {
-              "raw": "http://localhost:3001/api/v1/sessions/{{code}}",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "sessions",
                 "{{code}}"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{code}}"
             }
           },
           "response": []
@@ -653,21 +1158,21 @@
         {
           "name": "04 - A code that is not six digits (400)",
           "request": {
-            "method": "GET",
             "header": [],
+            "method": "GET",
             "url": {
-              "raw": "http://localhost:3001/api/v1/sessions/123",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "sessions",
                 "123"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/123"
             }
           },
           "response": []
@@ -675,21 +1180,21 @@
         {
           "name": "05 – A code that no game uses (404)",
           "request": {
-            "method": "GET",
             "header": [],
+            "method": "GET",
             "url": {
-              "raw": "http://localhost:3001/api/v1/sessions/999999",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "sessions",
                 "999999"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/999999"
             }
           },
           "response": []
@@ -697,36 +1202,47 @@
         {
           "name": "06 - A player Joins (201)",
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "TC00001"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{playerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"nickname\": \"Jeed Kyla\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"nickname\": \"Jeed Kyla\"\r\n}"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "TC00001"
+              }
+            ],
+            "method": "POST",
             "url": {
-              "raw": "http://localhost:3001/api/v1/sessions/{{code}}/players",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "sessions",
                 "{{code}}",
                 "players"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{code}}/players"
             }
           },
           "response": []
@@ -734,73 +1250,95 @@
         {
           "name": "07 – The same player joins again (200)",
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "TC00001"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{playerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"nickname\": \"Jeed Kyla\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"nickname\": \"Jeed Kyla\"\r\n}"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "TC00001"
+              }
+            ],
+            "method": "POST",
             "url": {
-              "raw": "http://localhost:3001/api/v1/sessions/{{code}}/players",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "sessions",
                 "{{code}}",
                 "players"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{code}}/players"
             }
           },
           "response": []
         },
         {
-          "name": "08 - A second player takes a used nickname.",
+          "name": "08 - A second player takes a used nickname. (409)",
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "TC00002"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{secondPlayerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"nickname\": \"Jeed Kyla\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"nickname\": \"Jeed Kyla\"\r\n}"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "TC00002"
+              }
+            ],
+            "method": "POST",
             "url": {
-              "raw": "http://localhost:3001/api/v1/sessions/{{code}}/players",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "sessions",
                 "{{code}}",
                 "players"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{code}}/players"
             }
           },
           "response": []
@@ -808,36 +1346,47 @@
         {
           "name": "09 - A nickname that is too short (400)",
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "TC00002"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{playerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"nickname\": \"A\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"nickname\": \"A\"\r\n}"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "TC00002"
+              }
+            ],
+            "method": "POST",
             "url": {
-              "raw": "http://localhost:3001/api/v1/sessions/{{code}}/players",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "sessions",
                 "{{code}}",
                 "players"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{code}}/players"
             }
           },
           "response": []
@@ -845,35 +1394,46 @@
         {
           "name": "10 - The host starts the game (200)",
           "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "2099-0004"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"status\": \"RUNNING\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"status\": \"RUNNING\"\r\n}"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "2099-0004"
+              }
+            ],
+            "method": "PATCH",
             "url": {
-              "raw": "http://localhost:3001/api/v1/sessions/{{code}}",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "sessions",
                 "{{code}}"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{code}}"
             }
           },
           "response": []
@@ -881,36 +1441,47 @@
         {
           "name": "11 - A new player joins too late (409)",
           "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "TC00003"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{secondPlayerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"nickname\": \"jeed\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"nickname\": \"jeed\"\r\n}"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "TC00003"
+              }
+            ],
+            "method": "POST",
             "url": {
-              "raw": "http://localhost:3001/api/v1/sessions/{{code}}/players",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "sessions",
                 "{{code}}",
                 "players"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{code}}/players"
             }
           },
           "response": []
@@ -918,40 +1489,1118 @@
         {
           "name": "12 - A status change that is not allowed",
           "request": {
-            "method": "PATCH",
-            "header": [
-              {
-                "key": "X-Demo-User",
-                "value": "2099-0004"
-              }
-            ],
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"status\": \"LOBBY\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
-              }
+              },
+              "raw": "{\r\n  \"status\": \"LOBBY\"\r\n}"
             },
+            "header": [
+              {
+                "disabled": true,
+                "key": "X-Demo-User",
+                "value": "2099-0004"
+              }
+            ],
+            "method": "PATCH",
             "url": {
-              "raw": "http://localhost:3001/api/v1/sessions/{{code}}",
-              "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "3001",
               "path": [
                 "api",
                 "v1",
                 "sessions",
                 "{{code}}"
-              ]
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{code}}"
             }
           },
           "response": []
         }
-      ]
+      ],
+      "name": "Module 2 - Session and Player"
+    },
+    {
+      "item": [
+        {
+          "item": [
+            {
+              "name": "05 - Register - 409 - Duplicate School ID",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"username\": \"clairo_test\",\r\n  \"school_id\": \"TC00006\",\r\n  \"full_name\": \"Clairo Test\",\r\n  \"email\": \"clairo@towerconquest.test\",\r\n  \"password\": \"ClairoTest123\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/register"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "06 - Register - 201  ADMIN becomes PLAYER",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"username\": \"test_admin_request\",\r\n  \"school_id\": \"TC00007\",\r\n  \"full_name\": \"Test Admin\",\r\n  \"email\": \"testadmin@towerconquest.test\",\r\n  \"password\": \"TestAdmin123\",\r\n  \"role\": \"ADMIN\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/register"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "07 - Register - 400 - Weak Password.",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"username\": \"weakpass_test\",\r\n  \"school_id\": \"TC00008\",\r\n  \"full_name\": \"Weak Password Test\",\r\n  \"email\": \"weakpass@towerconquest.test\",\r\n  \"password\": \"123\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/register"
+                }
+              },
+              "response": []
+            },
+            {
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "name": "08 - Login - 401 - Wrong Password",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"school_id\": \"UNKNOWN-99999\",\r\n  \"password\": \"WrongPassword123\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/login"
+                }
+              },
+              "response": []
+            },
+            {
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "name": "09 - Login - 401 - Unknown School ID",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"school_id\": \"2099-0004\",\r\n  \"password\": \"WrongPassword123\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/login"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "10 - Auth Me - 200",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{hostToken}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "me"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/me"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "11 - auth Me - 401 - No Token",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{vault:auth_secret_0fs4}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "me"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/me"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "12 -Auth Me - 401 - X-Demo-User",
+              "request": {
+                "header": [
+                  {
+                    "key": "X-Demo-User",
+                    "value": "2099-0004"
+                  }
+                ],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "me"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/me"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "13 - Auth Me - 401 - Invalid Token",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{vault:auth_secret_0fs4}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": ""
+                },
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "me"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/me"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "14 - Player Access - 403 Forbidden",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{playerToken}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/users"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "15 - Admin - 200 - List Accounts",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{adminToken}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/users"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "16 - Admin - 200 - Promote User",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{adminToken}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"role\": \"HOST\"\r\n}"
+                },
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "7",
+                    "role"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/users/7/role"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "17 - Admin - 409 - Change Own Role",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{adminToken}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"role\": \"HOST\"\r\n}"
+                },
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "6",
+                    "role"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/users/6/role"
+                }
+              },
+              "response": []
+            },
+            {
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "name": "18 - Login - 400 - Missing Password",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"school_id\": \"2099-0004\",\r\n  \"password\": \"kyy212121\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/login"
+                }
+              },
+              "response": []
+            },
+            {
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "name": "19 - Login - 400 - Missing Both Fields",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/login"
+                }
+              },
+              "response": []
+            },
+            {
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "name": "20 - Login - 400 - Missing School id",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"password\": \"host67676767\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/login"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "21 - Register - 400 - Missing Username",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"school_id\": \"TC00009\",\r\n  \"full_name\": \"Missing Username\",\r\n  \"email\": \"missinguser@towerconquest.test\",\r\n  \"password\": \"MissingUser123\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/register"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "22 - Register - 400 - Missing Email",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"username\": \"missing_email\",\r\n  \"school_id\": \"TC00010\",\r\n  \"full_name\": \"Missing Email\",\r\n  \"password\": \"MissingEmail123\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/register"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "23 - Register - 400 - Missing School ID",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"school_id\": \"2099-0004\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/register"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "24 - Register - 400 - Missing Full Name",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"username\": \"missing_fullname\",\r\n  \"school_id\": \"TC00011\",\r\n  \"email\": \"missingname@towerconquest.test\",\r\n  \"password\": \"MissingName123\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/register"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "25  - Register - 409 - Duplicate Email",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"username\": \"duplicate_email\",\r\n  \"school_id\": \"TC00012\",\r\n  \"full_name\": \"Duplicate Email Test\",\r\n  \"email\": \"clairo@towerconquest.test\",\r\n  \"password\": \"DuplicateEmail123\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/register"
+                }
+              },
+              "response": []
+            },
+            {
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "name": "26 - Host - 403 - List Accounts",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{hostToken}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/users"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "27 - Admin - 404 - User Not Found",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{adminToken}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"role\": \"HOST\"\r\n}"
+                },
+                "header": [],
+                "method": "PATCH",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "99999",
+                    "role"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/users/99999/role"
+                }
+              },
+              "response": []
+            },
+            {
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "name": "28 - Login - 401 - Wrong Password (Recheck)",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"school_id\": \"UNKNOWN-99999\",\r\n  \"password\": \"WrongPassword123\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "login"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/login"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "29 - Register - 400 - Invalid Email",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"username\": \"invalid_email\",\r\n  \"school_id\": \"TC00013\",\r\n  \"full_name\": \"Invalid Email Test\",\r\n  \"email\": \"invalid-email\",\r\n  \"password\": \"InvalidEmail123\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/register"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "30 - Register - 400 - Missing Password",
+              "request": {
+                "body": {
+                  "mode": "raw",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  },
+                  "raw": "{\r\n  \"username\": \"missing_password\",\r\n  \"school_id\": \"TC00014\",\r\n  \"full_name\": \"Missing Password Test\",\r\n  \"email\": \"missingpassword@towerconquest.test\"\r\n}"
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "register"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/auth/register"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "31 - Users - 401 - No Token",
+              "request": {
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/users"
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "32  - Users - 401 - Invalid Token",
+              "request": {
+                "auth": {
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "type": "string",
+                      "value": "{{vault:auth_secret_0fs4}}"
+                    }
+                  ],
+                  "type": "bearer"
+                },
+                "header": [],
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "localhost"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users"
+                  ],
+                  "port": "3001",
+                  "protocol": "http",
+                  "raw": "http://localhost:3001/api/v1/users"
+                }
+              },
+              "response": []
+            }
+          ],
+          "name": "Accounts"
+        }
+      ],
+      "name": "Week 12 - testing"
     }
   ],
   "variable": [
@@ -965,6 +2614,34 @@
     },
     {
       "key": "code",
+      "value": ""
+    },
+    {
+      "key": "hostToken",
+      "secret": true
+    },
+    {
+      "key": "adminToken",
+      "secret": true
+    },
+    {
+      "key": "playerToken",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0h2m",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0f2u",
+      "secret": true
+    },
+    {
+      "key": "secondHostToken",
+      "secret": true
+    },
+    {
+      "key": "secondPlayerToken",
       "value": ""
     }
   ]

@@ -35,6 +35,14 @@ npm run db:check
 npm run dev
 ```
 
+## Demo accounts
+
+Use the following demo password for the seeded user accounts:
+
+- Demo password: `kyy212121`
+
+All demo accounts use this password only if their password_hash was previously null.
+
 ## Environment variables
 
 | Key | Example | Purpose |
