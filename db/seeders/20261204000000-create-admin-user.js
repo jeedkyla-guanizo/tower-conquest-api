@@ -8,7 +8,12 @@ module.exports = {
   async up(queryInterface) {
     const plainPassword = process.env.ADMIN_PASSWORD;
 
-    if (!plainPassword || plainPassword.length < 12) {
+    if (!plainPassword) {
+      console.log('Admin seeder skipped: ADMIN_PASSWORD is not set.');
+      return;
+    }
+
+    if (plainPassword.length < 12) {
       throw new Error('ADMIN_PASSWORD must be at least 12 characters.');
     }
 
@@ -35,4 +40,3 @@ module.exports = {
     );
   }
 };
-
