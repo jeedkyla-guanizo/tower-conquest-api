@@ -1,8 +1,14 @@
-const questionSetRepository = require('../repositories/question-set.repository');
-const { notFound, forbidden } = require('../errors/app-error');
 
-async function findOrFail(id) {
-  const questionSet = await questionSetRepository.findById(id);
+const questionSetRepository = require('../repositories/question-set.repository');
+const { GameSession } = require('../models');
+const {
+  notFound,
+  forbidden,
+  conflict,
+} = require('../errors/app-error');
+
+async function findOrFail(id, options) {
+  const questionSet = await questionSetRepository.findById(id, options);
 
   if (!questionSet) {
     throw notFound(
@@ -18,14 +24,27 @@ function isOwner(questionSet, user) {
   return questionSet.host_id === user.user_id || user.role === 'ADMIN';
 }
 
-function list(user) {
-  return user.role === 'ADMIN'
-    ? questionSetRepository.findAll()
-    : questionSetRepository.findAllByHost(user.user_id);
+async function ensureSetNotUsed(setId) {
+  const count = await GameSession.count({
+    where: { question_set_id: setId },
+  });
+
+  if (count > 0) {
+    throw conflict(
+      'QUESTION_SET_IN_USE',
+      'This question set cannot be changed because it is already used by a game.'
+    );
+  }
 }
 
-async function get(id, user) {
-  const questionSet = await findOrFail(id);
+function list(user, options) {
+  return user.role === 'ADMIN'
+    ? questionSetRepository.findAll(options)
+    : questionSetRepository.findAllByHost(user.user_id, options);
+}
+
+async function get(id, user, options = {}) {
+  const questionSet = await findOrFail(id, options);
 
   if (!isOwner(questionSet, user) && !questionSet.is_public) {
     throw forbidden('This question set belongs to another host.');
@@ -48,6 +67,8 @@ async function update(id, changes, user) {
     throw forbidden('This question set belongs to another host.');
   }
 
+  await ensureSetNotUsed(id);
+
   return questionSetRepository.update(questionSet, changes);
 }
 
@@ -57,6 +78,8 @@ async function remove(id, user) {
   if (!isOwner(questionSet, user)) {
     throw forbidden('This question set belongs to another host.');
   }
+
+  await ensureSetNotUsed(id);
 
   await questionSetRepository.remove(questionSet);
 }

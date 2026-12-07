@@ -2601,6 +2601,506 @@
         }
       ],
       "name": "Week 12 - testing"
+    },
+    {
+      "item": [
+        {
+          "name": "01 - Pagination (200)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ],
+              "raw": "http://localhost:3001/api/v1/question-sets?page=1&limit=10"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Empty Search (200)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "query": [
+                {
+                  "key": "q",
+                  "value": ""
+                }
+              ],
+              "raw": "http://localhost:3001/api/v1/question-sets?q="
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 - Invalid Sort (400)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "invalid_column"
+                }
+              ],
+              "raw": "http://localhost:3001/api/v1/question-sets?sort=invalid_column"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Include Questions (200)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "1"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "query": [
+                {
+                  "key": "include",
+                  "value": "questions"
+                }
+              ],
+              "raw": "http://localhost:3001/api/v1/question-sets/1?include=questions"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Create Test Question Set (201)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"title\": \"M2 Question Bank Test Set\",\r\n  \"subject\": \"General Knowledge\",\r\n  \"is_public\": true\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Create Question (201)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"question_text\": \"What is the capital of the Philippines?\",\r\n  \"choices\": [\r\n    {\r\n      \"choice_text\": \"Manila\",\r\n      \"is_correct\": true\r\n    },\r\n    {\r\n      \"choice_text\": \"Cebu\",\r\n      \"is_correct\": false\r\n    }\r\n  ]\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "2",
+                "questions"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/2/questions"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "07 - Two Correct Choices (400)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"question_text\": \"Which are programming languages?\",\r\n  \"choices\": [\r\n    {\r\n      \"choice_text\": \"JavaScript\",\r\n      \"is_correct\": true\r\n    },\r\n    {\r\n      \"choice_text\": \"Python\",\r\n      \"is_correct\": true\r\n    }\r\n  ]\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "2",
+                "questions"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/2/questions"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "08 - Player Adds Question (403)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{playerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"question_text\": \"Who invented the telephone?\",\r\n  \"choices\": [\r\n    {\r\n      \"choice_text\": \"Alexander Graham Bell\",\r\n      \"is_correct\": true\r\n    },\r\n    {\r\n      \"choice_text\": \"Thomas Edison\",\r\n      \"is_correct\": false\r\n    }\r\n  ]\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "2",
+                "questions"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/2/questions"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "09 - Edit Set in Use (409)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"title\": \"Updated Tower Conquest Set\"\r\n}"
+            },
+            "header": [],
+            "method": "PATCH",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "1"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/1"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "10 - Good Cover Upload (200)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "formdata": [
+                {
+                  "key": "cover",
+                  "src": [
+                    "/C:/Users/Administrator/Documents/tower-conquest-api/postman/fixtures/cover.png"
+                  ],
+                  "type": "file"
+                }
+              ],
+              "mode": "formdata"
+            },
+            "header": [],
+            "method": "PUT",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "2",
+                "cover"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/2/cover"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "11 - Wrong File Type (400)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "formdata": [
+                {
+                  "key": "cover",
+                  "src": [
+                    "/C:/Users/Administrator/Documents/tower-conquest-api/postman/fixtures/not-a-picture.txt"
+                  ],
+                  "type": "file"
+                }
+              ],
+              "mode": "formdata"
+            },
+            "header": [],
+            "method": "PUT",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "2",
+                "cover"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/2/cover"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "12 - File Too Large (413)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "formdata": [
+                {
+                  "key": "cover",
+                  "src": [
+                    "/C:/Users/Administrator/Documents/tower-conquest-api/postman/fixtures/oversized.jpg"
+                  ],
+                  "type": "file"
+                }
+              ],
+              "mode": "formdata"
+            },
+            "header": [],
+            "method": "PUT",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "2",
+                "cover"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/2/cover"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "Question bank"
     }
   ],
   "variable": [

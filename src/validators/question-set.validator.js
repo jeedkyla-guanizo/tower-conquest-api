@@ -1,4 +1,5 @@
-const { body, param } = require('express-validator');
+const { body, param, query } = require('express-validator');
+const { pageRules, sortRules } = require('./list.validator');
 
 const idParam = param('id')
   .isInt({ min: 1 })
@@ -30,6 +31,27 @@ const isPublic = () => body('is_public')
   .isBoolean({ strict: true })
   .withMessage('is_public must be true or false');
 
+const listRules = [
+  ...pageRules,
+  ...sortRules(['set_id', 'title', 'subject', 'created_at']),
+  query('q')
+    .optional()
+    .isString()
+    .withMessage('q must be text')
+    .bail()
+    .trim()
+    .isLength({ max: 150 })
+    .withMessage('q must be at most 150 characters'),
+];
+
+const getRules = [
+  idParam,
+  query('include')
+    .optional()
+    .isIn(['questions'])
+    .withMessage('include must be questions'),
+];
+
 const createRules = [
   title(),
   subject(),
@@ -56,6 +78,8 @@ const updateRules = [
 
 module.exports = {
   idParam,
+  listRules,
+  getRules,
   createRules,
   updateRules,
 };
