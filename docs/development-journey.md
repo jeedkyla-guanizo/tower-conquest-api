@@ -64,15 +64,15 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 
 
 ## M3 · Gameplay
-- Dates worked: To be completed
-- Goal: Prepare the session and player features for Tower Conquest.
-- What I built: Worked on session creation, joining sessions, and player-related endpoints.
-- Evidence: Add your commit or pull request.
-- Problem I hit: Some session and player requests needed troubleshooting.
-- How I solved it: Checked the routes, controllers, and database relationships.
-- Decision I made and why: Organized session and player features into separate route files.
-- Changes to my design set: Updated the gameplay API design.
-- What I would explain to a classmate: Sessions allow players to join and participate in the same game.
+- Dates worked: December 07 - 08 2026
+- Goal: Build a complete gameplay flow for Tower Conquest.
+- What I built: Implemented game session creation, player joining, starting games, question progression, answer submission, score calculation, leaderboard, and game results.
+- Evidence: Commit `76d575c` — feat(gameplay): implement complete game flow. Merged pull request into main.
+- Problem I hit: Some gameplay requests needed stricter validation, especially duplicate answers and skipping questions.
+- How I solved it: Added server-side validation and error handling for duplicate answers, invalid question progression, and completed games.
+- Decision I made and why: The server controls question progression and score calculation to keep gameplay consistent and prevent clients from changing scores.
+- Changes to my design set: Added gameplay fields, answer records, answer endpoints, leaderboard endpoints, and results handling.
+- What I would explain to a classmate: The server manages the game flow, validates player answers, calculates scores, and determines leaderboard rankings.
 
 ## M4 · Automated tests and server preparation
 - Dates worked: To be completed
