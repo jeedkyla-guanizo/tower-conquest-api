@@ -2,6 +2,7 @@
 // Builds the Express app. Does NOT start listening - server.js does that.
 const express = require('express');
 const cors = require('cors');
+const helmet = require('helmet');
 const morgan = require('morgan');
 const env = require('./config/env');
 const routes = require('./routes');
@@ -14,17 +15,21 @@ const path = require('path');
 
 const app = express();
 
+app.set('trust proxy', 1);
 const openapiDocument = YAML.parse(
   fs.readFileSync(path.join(__dirname, 'docs/openapi.yaml'), 'utf8')
 );
 
 // Middleware runs in this order for every request.
 if (env.nodeEnv !== 'test') app.use(morgan('dev'));
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: 'cross-origin' }
+}));
 app.use(express.json());
 app.use(cors({
-  origin: env.corsOrigins,
+  origin: (origin, done) =>
+    done(null, !origin || env.corsOrigins.includes(origin)),
 }));
-
 // Serve uploaded cover images from the uploads directory.
 app.use(
   '/uploads',

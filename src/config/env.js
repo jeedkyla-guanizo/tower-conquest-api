@@ -2,15 +2,22 @@
 require('dotenv').config({ quiet: true });
 
 const REQUIRED = [
-  'DB_HOST',
-  'DB_PORT',
-  'DB_NAME',
-  'DB_USER',
-  'DB_PASSWORD',
   'HUB_API_KEY',
   'JWT_SECRET',
   'CORS_ORIGINS',
 ];
+
+const hasDatabaseUrl = Boolean(process.env.DATABASE_URL);
+
+if (!hasDatabaseUrl) {
+  REQUIRED.push(
+    'DB_HOST',
+    'DB_PORT',
+    'DB_NAME',
+    'DB_USER',
+    'DB_PASSWORD'
+  );
+}
 
 const missing = REQUIRED.filter((key) => !process.env[key]);
 
@@ -19,7 +26,7 @@ if (missing.length > 0) {
     `Missing required .env keys: ${missing.join(', ')}. ` +
       'Copy .env.example to .env and fill in your own values.'
   );
-}
+} 
 
 module.exports = {
   nodeEnv: process.env.NODE_ENV || 'development',
@@ -35,10 +42,12 @@ module.exports = {
   bcryptRounds: Number(process.env.BCRYPT_ROUNDS) || 10,
 
   db: {
-    host: process.env.DB_HOST,
-    port: Number(process.env.DB_PORT),
-    name: process.env.DB_NAME,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-  },
+  url: process.env.DATABASE_URL,
+  ssl: process.env.DB_SSL === 'true',
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT),
+  name: process.env.DB_NAME,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+},
 };

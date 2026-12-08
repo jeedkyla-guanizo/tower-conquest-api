@@ -3,12 +3,26 @@ const { Sequelize, DataTypes } = require('sequelize');
 const env = require('../config/env');
 const dbConfig = require('../config/database')[env.nodeEnv];
 
-const sequelize = new Sequelize(
-  dbConfig.database,
-  dbConfig.username,
-  dbConfig.password,
-  dbConfig
-);
+const sequelize = env.db.url
+  ? new Sequelize(env.db.url, {
+      dialect: 'postgres',
+      logging: false,
+      dialectOptions: env.db.ssl
+        ? {
+            ssl: {
+              require: true,
+              rejectUnauthorized: false,
+            },
+          }
+        : {},
+      pool: { max: 10, min: 0, idle: 10000 },
+    })
+  : new Sequelize(
+      dbConfig.database,
+      dbConfig.username,
+      dbConfig.password,
+      dbConfig
+    );
 
 // Load Models
 const User = require('./user')(sequelize, DataTypes);
