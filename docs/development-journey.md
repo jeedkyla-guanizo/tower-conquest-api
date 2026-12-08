@@ -5,7 +5,7 @@ Student: Jeed Kyla Guanizo · Section: 3-2 · Group: 10
 One entry per milestone, written the week you did it. Newest at the bottom.
 
 ## M1 · Accounts, passwords and tokens
-- Dates worked: Nov 4 to Nov 7, 2026 · Time spent: 4 hours
+- Dates worked: Nov 30 - Dec 01 2026 · Time spent: 9 hours
 - Goal: Prepare the Tower Conquest API for secure user authentication using passwords and JWT.
 - What I built: Installed the required packages, prepared the Weeks 12–18 project kit, configured JWT environment variables, and prepared the user model and repository for password-based login.
 - Evidence: No pull request yet · Commit: 15700db
@@ -15,16 +15,53 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - Changes to my design set: None so far.
 - What I would explain to a classmate: Password hashing protects user passwords, while JWT helps verify a user's identity when accessing protected API routes.
 
-## M2 · The question bank
-- Dates worked: To be completed
-- Goal: Build the question bank for Tower Conquest.
-- What I built: Created and organized the question-set API endpoints and their validation.
-- Evidence: Add your commit or pull request.
-- Problem I hit: Some API requests returned errors during testing.
-- How I solved it: Checked the routes, middleware, validation, and database configuration.
-- Decision I made and why: Used validation to prevent incomplete or invalid question-set data.
-- Changes to my design set: Updated the question-set API design.
-- What I would explain to a classmate: API validation helps make sure that submitted data follows the required format.
+## M2 · The Question Bank
+
+- Dates worked: December 07, 2026 · Time spent: 6 hours
+- Goal: Build a complete Question Bank feature for Tower Conquest, including question management, validation, pagination, searching, and cover image uploads.
+- What I built:
+  - Created Question and Choice models and database migrations.
+  - Added relationships between QuestionSet, Question, and Choice.
+  - Implemented GET, POST, PATCH, and DELETE endpoints for questions.
+  - Added pagination, sorting, and searching for Question Sets.
+  - Implemented owner-only access and validation requiring exactly one correct choice.
+  - Added freeze protection for Question Sets already used in a game.
+  - Used database transactions when creating and updating questions and choices.
+  - Added eager loading using `?include=questions`.
+  - Implemented cover image uploads supporting PNG and JPEG files up to 1 MB.
+  - Added sample questions and choices through database seeders.
+  - Updated the Postman collection with Question Bank tests.
+
+- Evidence:
+  - Pull Request #4: https://github.com/jeedkyla-guanizo/tower-conquest-api/pull/4
+  - Commit: `f30950f`
+  - Postman collection: 72 requests, 17 tests, 0 failed.
+  - GitHub Actions check passed and Pull Request #4 was successfully merged into main.
+
+- Problem I hit:
+  - The API initially failed to start because the question controller contained incorrect route code. The automatic check also reported that the new questions and choices tables had no seed records.
+
+- How I solved it:
+  - Corrected the question controller and its exports.
+  - Created a new seeder for questions and choices.
+  - Verified the implementation using Postman and ran `npm run check` again.
+
+- Decision I made and why:
+  - Required exactly one correct choice for every question to maintain reliable answer validation.
+  - Froze Question Sets already used by a game to prevent changes to existing game content.
+  - Limited cover images to PNG and JPEG with a maximum size of 1 MB for safer uploads.
+  - Used server-generated filenames to avoid depending on filenames supplied by users.
+  - Used database transactions to prevent incomplete question and choice records.
+
+- Changes to my design set:
+  - Added `questions` and `choices` tables.
+  - Added a nullable `picture` column to `question_sets`.
+  - Added nested question CRUD endpoints and a cover upload endpoint.
+  - The data dictionary still needs to be updated to document the new questions and choices tables.
+
+- What I would explain to a classmate:
+  - Database transactions make sure that creating a question and its choices succeeds together. When an operation fails, the transaction can roll back to prevent incomplete data.
+
 
 ## M3 · Gameplay
 - Dates worked: To be completed
