@@ -1,5 +1,3 @@
-
-
 const { badRequest, conflict } = require('../errors/app-error');
 
 function validateCode(req, res, next) {
@@ -14,14 +12,42 @@ function validateCode(req, res, next) {
   next();
 }
 
-function validateStatus(req, res, next) {
-  const { status } = req.body;
+function validateSessionUpdate(req, res, next) {
+  const body = req.body || {};
 
-  const allowedStatuses = ['RUNNING', 'CLOSED'];
+  const hasStatus = Object.prototype.hasOwnProperty.call(body, 'status');
+  const hasPosition = Object.prototype.hasOwnProperty.call(
+    body,
+    'current_position'
+  );
 
-  if (!allowedStatuses.includes(status)) {
+  if (hasStatus === hasPosition) {
     return next(
-      conflict('INVALID_STATUS', 'Status must be RUNNING or CLOSED.')
+      badRequest(
+        'INVALID_SESSION_UPDATE',
+        'Provide either status or current_position.'
+      )
+    );
+  }
+
+  if (hasStatus) {
+    const allowedStatuses = ['RUNNING', 'CLOSED'];
+
+    if (!allowedStatuses.includes(body.status)) {
+      return next(
+        conflict('INVALID_STATUS', 'Status must be RUNNING or CLOSED.')
+      );
+    }
+
+    return next();
+  }
+
+  if (!Number.isInteger(body.current_position) || body.current_position <= 0) {
+    return next(
+      badRequest(
+        'INVALID_CURRENT_POSITION',
+        'current_position must be a positive integer.'
+      )
     );
   }
 
@@ -45,6 +71,6 @@ function validateQuestionSetId(req, res, next) {
 
 module.exports = {
   validateCode,
-  validateStatus,
+  validateSessionUpdate,
   validateQuestionSetId
 };

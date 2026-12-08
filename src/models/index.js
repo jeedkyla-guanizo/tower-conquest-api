@@ -17,6 +17,7 @@ const GameSession = require('./game-session')(sequelize, DataTypes);
 const Player = require('./player')(sequelize, DataTypes);
 const Question = require('./question')(sequelize, DataTypes);
 const Choice = require('./choice')(sequelize, DataTypes);
+const Answer = require('./answer')(sequelize, DataTypes);
 
 // User and Question Set Relationship
 User.hasMany(QuestionSet, { foreignKey: 'host_id' });
@@ -57,6 +58,38 @@ Choice.belongsTo(Question, {
   foreignKey: 'question_id',
   as: 'question',
 });
+// Player and Answer Relationship
+Player.hasMany(Answer, {
+  foreignKey: 'player_id',
+  as: 'answers'
+});
+
+Answer.belongsTo(Player, {
+  foreignKey: 'player_id',
+  as: 'player'
+});
+
+// Question and Answer Relationship
+Question.hasMany(Answer, {
+  foreignKey: 'question_id',
+  as: 'answers'
+});
+
+Answer.belongsTo(Question, {
+  foreignKey: 'question_id',
+  as: 'question'
+});
+
+// Choice and Answer Relationship
+Choice.hasMany(Answer, {
+  foreignKey: 'choice_id',
+  as: 'answers'
+});
+
+Answer.belongsTo(Choice, {
+  foreignKey: 'choice_id',
+  as: 'choice'
+});
 
 module.exports = {
   sequelize,
@@ -68,4 +101,5 @@ module.exports = {
   Player,
   Question,
   Choice,
+  Answer
 };
