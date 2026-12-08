@@ -1654,7 +1654,7 @@
                   "listen": "test",
                   "script": {
                     "exec": [
-                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                      ""
                     ],
                     "type": "text/javascript"
                   }
@@ -1701,7 +1701,7 @@
                   "listen": "test",
                   "script": {
                     "exec": [
-                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                      ""
                     ],
                     "type": "text/javascript"
                   }
@@ -2026,7 +2026,7 @@
                   "listen": "test",
                   "script": {
                     "exec": [
-                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                      ""
                     ],
                     "type": "text/javascript"
                   }
@@ -2073,7 +2073,7 @@
                   "listen": "test",
                   "script": {
                     "exec": [
-                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                      ""
                     ],
                     "type": "text/javascript"
                   }
@@ -2120,7 +2120,7 @@
                   "listen": "test",
                   "script": {
                     "exec": [
-                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                      ""
                     ],
                     "type": "text/javascript"
                   }
@@ -2347,7 +2347,7 @@
                   "listen": "test",
                   "script": {
                     "exec": [
-                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                      ""
                     ],
                     "type": "text/javascript"
                   }
@@ -2431,7 +2431,7 @@
                   "listen": "test",
                   "script": {
                     "exec": [
-                      "pm.collectionVariables.set(\"hostToken\", pm.response.json().token);"
+                      ""
                     ],
                     "type": "text/javascript"
                   }
@@ -3101,6 +3101,1227 @@
         }
       ],
       "name": "Question bank"
+    },
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Question Set created successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.expect(response.set_id).to.exist;",
+                  "",
+                  "pm.collectionVariables.set(\"m3SetId\", response.set_id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "01 – Create M3 Test Question Set (201)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"title\": \"M3 Play a Whole Game Test\",\r\n  \"subject\": \"General Knowledge\",\r\n  \"is_public\": true\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Question created successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Question ID exists\", function () {",
+                  "    pm.expect(response.question_id).to.exist;",
+                  "});",
+                  "",
+                  "if (response.question_id) {",
+                  "    pm.collectionVariables.set(\"m3Question1Id\", response.question_id);",
+                  "}",
+                  "",
+                  "const choices = response.choices || [];",
+                  "const correctChoice = choices.find(c => c.is_correct === true);",
+                  "const wrongChoice = choices.find(c => c.is_correct === false);",
+                  "",
+                  "if (correctChoice) {",
+                  "    pm.collectionVariables.set(\"m3Question1CorrectChoiceId\", correctChoice.choice_id);",
+                  "}",
+                  "",
+                  "if (wrongChoice) {",
+                  "    pm.collectionVariables.set(\"m3Question1WrongChoiceId\", wrongChoice.choice_id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "02 - Create First Game Question (201)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"question_text\": \"What is the capital of Japan?\",\r\n  \"choices\": [\r\n    {\r\n      \"choice_text\": \"Tokyo\",\r\n      \"is_correct\": true\r\n    },\r\n    {\r\n      \"choice_text\": \"Osaka\",\r\n      \"is_correct\": false\r\n    },\r\n    {\r\n      \"choice_text\": \"Kyoto\",\r\n      \"is_correct\": false\r\n    }\r\n  ]\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "{{m3SetId}}",
+                "questions"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/{{m3SetId}}/questions"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Second question created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.collectionVariables.set(\"m3Question2Id\", response.question_id);",
+                  "",
+                  "const correct = response.choices.find(c => c.is_correct);",
+                  "const wrong = response.choices.find(c => !c.is_correct);",
+                  "",
+                  "pm.collectionVariables.set(\"m3Question2CorrectChoiceId\", correct.choice_id);",
+                  "pm.collectionVariables.set(\"m3Question2WrongChoiceId\", wrong.choice_id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "03 - Create Second Game Question (201)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"question_text\": \"What is the capital of South Korea?\",\r\n  \"choices\": [\r\n    {\r\n      \"choice_text\": \"Seoul\",\r\n      \"is_correct\": true\r\n    },\r\n    {\r\n      \"choice_text\": \"Busan\",\r\n      \"is_correct\": false\r\n    },\r\n    {\r\n      \"choice_text\": \"Incheon\",\r\n      \"is_correct\": false\r\n    }\r\n  ]\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "question-sets",
+                "{{m3SetId}}",
+                "questions"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/question-sets/{{m3SetId}}/questions"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"M3 game session created\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Session join code exists\", function () {",
+                  "    pm.expect(response.data.join_code).to.exist;",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(\"m3Code\", response.data.join_code);",
+                  "pm.collectionVariables.set(\"m3SessionId\", response.data.session_id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "04 - Create M3 Game Session (201)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"question_set_id\": {{m3SetId}}\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"First player joined successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"m3Player1Id\",",
+                  "    response.data.player_id",
+                  ");"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "05 – First Player Joins (201)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{playerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"nickname\": \"M3 Player One\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}",
+                "players"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}/players"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Second player joined successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"m3Player2Id\",",
+                  "    response.data.player_id",
+                  ");"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "06 – Second Player Joins (201)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{secondPlayerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"nickname\": \"M3 Player Two\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}",
+                "players"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}/players"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Game started successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const response = pm.response.json();",
+                  "const session = response.data;",
+                  "",
+                  "pm.test(\"Game status is RUNNING\", function () {",
+                  "    pm.expect(session.status).to.eql(\"RUNNING\");",
+                  "});",
+                  "",
+                  "pm.test(\"Current position is 1\", function () {",
+                  "    pm.expect(session.current_position).to.eql(1);",
+                  "});",
+                  "",
+                  "pm.test(\"Question start time exists\", function () {",
+                  "    pm.expect(session.question_started_at).to.exist;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "07 - Host Starts M3 Game (200)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"status\": \"RUNNING\"\r\n}"
+            },
+            "header": [],
+            "method": "PATCH",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Current question retrieved\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const question = pm.response.json().data;",
+                  "",
+                  "pm.test(\"Correct question is displayed\", function () {",
+                  "    pm.expect(question.position).to.eql(1);",
+                  "    pm.expect(question.question_text).to.eql(",
+                  "        \"What is the capital of Japan?\"",
+                  "    );",
+                  "});",
+                  "",
+                  "pm.test(\"Correct answer is not exposed\", function () {",
+                  "    question.choices.forEach(choice => {",
+                  "        pm.expect(choice).not.to.have.property(\"is_correct\");",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(",
+                  "    \"m3CurrentQuestionId\",",
+                  "    question.question_id",
+                  ");"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "08 – Get Current Question (200)",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}",
+                "question"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}/question"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Player answer submitted successfully\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const result = pm.response.json().data;",
+                  "",
+                  "pm.test(\"Answer is correct\", function () {",
+                  "    pm.expect(result.is_correct).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"Points are calculated by server\", function () {",
+                  "    pm.expect(result.points).to.be.a(\"number\");",
+                  "});",
+                  "",
+                  "pm.collectionVariables.set(\"m3Answer1Id\", result.answer_id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "09 - Player One Submits Answer (201)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{playerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"question_id\": {{m3Question1Id}},\r\n  \"choice_id\": {{m3Question1CorrectChoiceId}}\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}",
+                "answers"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}/answers"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Duplicate answer is rejected\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "10 - Duplicate Answer Rejected (409)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{playerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"question_id\": {{m3Question1Id}},\r\n  \"choice_id\": {{m3Question1CorrectChoiceId}}\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}",
+                "answers"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}/answers"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Player Two answer submitted\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const result = pm.response.json().data;",
+                  "",
+                  "pm.test(\"Wrong answer is recorded correctly\", function () {",
+                  "    pm.expect(result.is_correct).to.eql(false);",
+                  "    pm.expect(result.points).to.eql(0);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "11 - Player Two Submits Answer (201)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{secondPlayerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"question_id\": {{m3Question1Id}},\r\n  \"choice_id\": {{m3Question1WrongChoiceId}}\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}",
+                "answers"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}/answers"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Skipped question is rejected\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "",
+                  "pm.test(\"Correct error code returned\", function () {",
+                  "    pm.expect(pm.response.json().error.code)",
+                  "        .to.eql(\"NOT_NEXT_QUESTION\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "12 - Reject Skipped Question (409)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"current_position\": 3\r\n}"
+            },
+            "header": [],
+            "method": "PATCH",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Question progression successful\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const session = pm.response.json().data;",
+                  "",
+                  "pm.test(\"Current position is now 2\", function () {",
+                  "    pm.expect(session.current_position).to.eql(2);",
+                  "});",
+                  "",
+                  "pm.test(\"Question start time was updated\", function () {",
+                  "    pm.expect(session.question_started_at).to.exist;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "13 - Advance to Question 2 (200)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"current_position\": 2\r\n}"
+            },
+            "header": [],
+            "method": "PATCH",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Question 2 retrieved successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const question = pm.response.json().data;",
+                  "",
+                  "pm.test(\"Correct question is displayed\", function () {",
+                  "    pm.expect(question.question_id).to.eql(",
+                  "        Number(pm.collectionVariables.get(\"m3Question2Id\"))",
+                  "    );",
+                  "",
+                  "    pm.expect(question.position).to.eql(2);",
+                  "",
+                  "    pm.expect(question.question_text).to.eql(",
+                  "        \"What is the capital of South Korea?\"",
+                  "    );",
+                  "});",
+                  "",
+                  "pm.test(\"Correct answer is hidden\", function () {",
+                  "    question.choices.forEach(choice => {",
+                  "        pm.expect(choice).not.to.have.property(\"is_correct\");",
+                  "    });",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "14 - Get Question 2 (200)",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}",
+                "question"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}/question"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Player One answered Question 2\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const result = pm.response.json().data;",
+                  "",
+                  "pm.test(\"Answer is correct\", function () {",
+                  "    pm.expect(result.is_correct).to.eql(true);",
+                  "});",
+                  "",
+                  "pm.test(\"Player One completed the game\", function () {",
+                  "    pm.expect(result.completed).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "15 - Player One Answers Question 2 (201)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{playerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"question_id\": {{m3Question2Id}},\r\n  \"choice_id\": {{m3Question2CorrectChoiceId}}\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}",
+                "answers"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}/answers"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Player Two answered Question 2\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const result = pm.response.json().data;",
+                  "",
+                  "pm.test(\"Wrong answer recorded\", function () {",
+                  "    pm.expect(result.is_correct).to.eql(false);",
+                  "    pm.expect(result.points).to.eql(0);",
+                  "});",
+                  "",
+                  "pm.test(\"Player Two completed the game\", function () {",
+                  "    pm.expect(result.completed).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "16 - Player Two Answers Question 2 (201)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{secondPlayerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"question_id\": {{m3Question2Id}},\r\n  \"choice_id\": {{m3Question2WrongChoiceId}}\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}",
+                "answers"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}/answers"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Leaderboard retrieved successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const players = pm.response.json().data;",
+                  "",
+                  "pm.test(\"Both players appear in leaderboard\", function () {",
+                  "    pm.expect(players.length).to.eql(2);",
+                  "});",
+                  "",
+                  "pm.test(\"Both players are completed\", function () {",
+                  "    players.forEach(player => {",
+                  "        pm.expect(player.completed).to.eql(true);",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Players are ordered by score\", function () {",
+                  "    for (let i = 1; i < players.length; i++) {",
+                  "        pm.expect(players[i - 1].score)",
+                  "            .to.be.at.least(players[i].score);",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "17 - Get M3 Leaderboard (200)",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}",
+                "leaderboard"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ],
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}/leaderboard?limit=10"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Cannot advance beyond last question\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "",
+                  "pm.test(\"Correct error returned\", function () {",
+                  "    pm.expect(pm.response.json().error.code)",
+                  "        .to.eql(\"NO_MORE_QUESTIONS\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "18 - Reject Advance Beyond Last Question (409)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"current_position\": 3\r\n}"
+            },
+            "header": [],
+            "method": "PATCH",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Game closed successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const session = pm.response.json().data;",
+                  "",
+                  "pm.test(\"Game status is CLOSED\", function () {",
+                  "    pm.expect(session.status).to.eql(\"CLOSED\");",
+                  "});",
+                  "",
+                  "pm.test(\"Game end time exists\", function () {",
+                  "    pm.expect(session.ended_at).to.exist;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "19 - Host Closes M3 Game (200)",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{hostToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n  \"status\": \"CLOSED\"\r\n}"
+            },
+            "header": [],
+            "method": "PATCH",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sessions",
+                "{{m3Code}}"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/sessions/{{m3Code}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Final Results",
+          "request": {
+            "header": [
+              {
+                "key": "X-Hub-Key",
+                "value": "{{hubApiKey}}"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "results"
+              ],
+              "port": "3001",
+              "protocol": "http",
+              "raw": "http://localhost:3001/api/v1/results"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "Play a Whole Game"
     }
   ],
   "variable": [
@@ -3142,6 +4363,62 @@
     },
     {
       "key": "secondPlayerToken",
+      "secret": true
+    },
+    {
+      "key": "m3SetId",
+      "value": ""
+    },
+    {
+      "key": "m3Question1Id",
+      "value": ""
+    },
+    {
+      "key": "m3Question1CorrectChoiceId",
+      "value": ""
+    },
+    {
+      "key": "m3Question1WrongChoiceId",
+      "value": ""
+    },
+    {
+      "key": "m3Question2Id",
+      "value": ""
+    },
+    {
+      "key": "m3Question2CorrectChoiceId",
+      "value": ""
+    },
+    {
+      "key": "m3Question2WrongChoiceId",
+      "value": ""
+    },
+    {
+      "key": "m3Code",
+      "value": ""
+    },
+    {
+      "key": "m3SessionId",
+      "value": ""
+    },
+    {
+      "key": "m3Player2Id",
+      "value": ""
+    },
+    {
+      "key": "m3Player1Id",
+      "value": ""
+    },
+    {
+      "key": "m3CurrentQuestionId",
+      "value": ""
+    },
+    {
+      "key": "m3Answer1Id",
+      "value": ""
+    },
+    {
+      "key": "hubApiKey",
       "value": ""
     }
   ]

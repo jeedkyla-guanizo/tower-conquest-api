@@ -30,10 +30,19 @@ module.exports = (sequelize, DataTypes) => {
         allowNull: false,
         defaultValue: 1
       },
+      current_position: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+        defaultValue: null
+      },
       tower_health: {
         type: DataTypes.INTEGER,
         allowNull: false,
         defaultValue: 100
+      },
+      question_started_at: {
+        type: DataTypes.DATE,
+        allowNull: true
       },
       ended_at: {
         type: DataTypes.DATE,

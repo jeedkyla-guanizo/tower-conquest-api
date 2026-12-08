@@ -1,3 +1,5 @@
+
+
 const sessionService = require('../services/session.service');
 
 async function create(req, res, next) {
@@ -27,13 +29,37 @@ async function get(req, res, next) {
   }
 }
 
-async function updateStatus(req, res, next) {
+async function getCurrentQuestion(req, res, next) {
   try {
-    const session = await sessionService.updateStatus(
-      req.params.code,
-      req.body.status,
-      req.user
+    const question = await sessionService.getCurrentQuestion(
+      req.params.code
     );
+
+    res.status(200).json({
+      data: question
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function update(req, res, next) {
+  try {
+    let session;
+
+    if (Object.prototype.hasOwnProperty.call(req.body, 'current_position')) {
+      session = await sessionService.updateCurrentPosition(
+        req.params.code,
+        req.body.current_position,
+        req.user
+      );
+    } else {
+      session = await sessionService.updateStatus(
+        req.params.code,
+        req.body.status,
+        req.user
+      );
+    }
 
     res.status(200).json({
       data: session
@@ -46,5 +72,6 @@ async function updateStatus(req, res, next) {
 module.exports = {
   create,
   get,
-  updateStatus
+  getCurrentQuestion,
+  update
 };

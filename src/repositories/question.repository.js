@@ -71,6 +71,34 @@ function remove(question, transaction) {
   return question.destroy({ transaction });
 }
 
+function findBySetAndPosition(setId, position) {
+  return Question.findOne({
+    where: {
+      set_id: setId,
+      position,
+    },
+    attributes: [
+      'question_id',
+      'question_text',
+      'position',
+    ],
+    include: [
+      {
+        model: Choice,
+        as: 'choices',
+        attributes: [
+          'choice_id',
+          'choice_text',
+          'position',
+        ],
+      },
+    ],
+    order: [
+      [{ model: Choice, as: 'choices' }, 'position', 'ASC'],
+    ],
+  });
+}
+
 module.exports = {
   findAllBySet,
   findById,
@@ -80,4 +108,5 @@ module.exports = {
   removeChoices,
   update,
   remove,
+  findBySetAndPosition,
 };

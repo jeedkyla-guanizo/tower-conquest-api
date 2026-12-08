@@ -59,6 +59,11 @@ module.exports = {
     message: 'This question set is used in a game and cannot be deleted.'
   },
   
+  answers_player_question_unique: {
+  status: 409,
+  code: 'QUESTION_ALREADY_ANSWERED',
+  message: 'You have already answered this question.'
+  },
     users_school_id_key: {
     status: 409,
     code: 'SCHOOL_ID_EXISTS',
