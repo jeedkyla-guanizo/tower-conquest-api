@@ -34,6 +34,23 @@ npm run db:seed
 npm run db:check
 npm run dev
 ```
+## How to run the tests
+
+Run all automated tests:
+
+```bash
+npm test
+```
+
+Run tests with the coverage report:
+
+```bash
+npm run test:coverage
+```
+
+The automated tests use a separate test database named `<DB_NAME>_test`. Before each test run, the test database is rebuilt using the migrations and seed data. Your development database is kept separate.
+
+The project uses Jest for unit and API tests, with Supertest for HTTP endpoint testing.
 
 ## Demo accounts
 
