@@ -75,10 +75,11 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - What I would explain to a classmate: The server manages the game flow, validates player answers, calculates scores, and determines leaderboard rankings.
 
 ## M4 · Automated tests and server preparation
-- Dates worked: To be completed
+
+- Dates worked: Dec. 08, 2026
 - Goal: Check the API using automated tests.
 - What I built: Added unit and API tests using Jest and Supertest.
-- Evidence: Add your commit or pull request.
+- Evidence: Commit `550a5cb` — `test: add automated unit and API tests`; Pull Request #7 — successfully merged into `main`.
 - Problem I hit: Some tests failed because of missing or incorrect data.
 - How I solved it: Reviewed the test results and corrected the related code.
 - Decision I made and why: Used automated tests to find errors before deployment.
