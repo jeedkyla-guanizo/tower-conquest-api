@@ -15,7 +15,8 @@ async function main() {
   if (plain.length < 12) throw new Error('ADMIN_PASSWORD must be at least 12 characters long.');
   const [, created] = await User.findOrCreate({
     where: { school_id: schoolId },
-    defaults: {
+        defaults: {
+      username: `admin_${schoolId}`,
       full_name: 'Library Administrator',
       email: `${schoolId}@admin.invalid`,
       role: 'ADMIN',

@@ -1,4 +1,3 @@
-
 const questionSetRepository = require('../repositories/question-set.repository');
 const { GameSession } = require('../models');
 const {
@@ -38,8 +37,14 @@ async function ensureSetNotUsed(setId) {
 }
 
 function list(user, options) {
-  return user.role === 'ADMIN'
-    ? questionSetRepository.findAll(options)
+  if (user.role === 'ADMIN') {
+    return options === undefined
+      ? questionSetRepository.findAll()
+      : questionSetRepository.findAll(options);
+  }
+
+  return options === undefined
+    ? questionSetRepository.findAllByHost(user.user_id)
     : questionSetRepository.findAllByHost(user.user_id, options);
 }
 
