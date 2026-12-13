@@ -981,7 +981,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
 
-  
+  /question-sets/{id}/cover:
     put:
       tags:
         - Question Sets
