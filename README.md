@@ -1,5 +1,7 @@
 # Tower Conquest API
 
+[![CS 313 check](https://github.com/jeedkyla-guanizo/tower-conquest-api/actions/workflows/check.yml/badge.svg)](https://github.com/jeedkyla-guanizo/tower-conquest-api/actions/workflows/check.yml)
+
 Backend API for **Tower Conquest**, a tournament game for the SorSU Bulan Campus library.
 CS 313 Software Engineering 1, A.Y. 2026-2027.
 
@@ -76,6 +78,8 @@ All demo accounts use this password only if their password_hash was previously n
 ## Endpoints (Hub Contract v1.2)
 
 Base URL: `http://localhost:3001/api/v1`
+Live API: https://tower-conquest-student.onrender.com/api/v1
+API Documentation: https://tower-conquest-student.onrender.com/api/v1/docs/
 
 | Method | Path | Purpose | Success | who may call |
 |---|---|---|---|---|
@@ -114,3 +118,13 @@ game_settings
 | npm run db:check | Counts the rows in every table |
 | npm run db:reset | Empties the database, rebuilds every table and reloads the seed data |
 | npm run check | Runs the same automatic check that GitHub runs after every push |
+
+## Deploying to Render
+
+The Tower Conquest API is deployed on Render using the project's Blueprint configuration.
+
+- Live API: https://tower-conquest-student.onrender.com/api/v1
+- Health Check: https://tower-conquest-student.onrender.com/api/v1/health
+- API Documentation: https://tower-conquest-student.onrender.com/api/v1/docs/
+
+The deployed service uses a PostgreSQL database and environment variables configured in the Render Dashboard. Secret values such as `HUB_API_KEY`, `JWT_SECRET`, and database credentials must not be committed to the repository.
