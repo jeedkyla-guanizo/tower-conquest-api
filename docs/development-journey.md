@@ -87,15 +87,16 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - What I would explain to a classmate: Automated tests help developers check whether their code works as expected.
 
 ## M5 · API documentation and deployment
-- Dates worked: To be completed
-- Goal: Prepare clear API documentation and deployment requirements.
-- What I built: Created the OpenAPI documentation, Swagger UI setup, data dictionary, and API reference.
-- Evidence: Add your commit or pull request.
-- Problem I hit: The documentation and API paths needed to match the actual routes.
-- How I solved it: Checked the route files and tested the Swagger documentation.
-- Decision I made and why: Used OpenAPI and Swagger UI so developers can understand and test the API more easily.
-- Changes to my design set: Updated the API documentation.
-- What I would explain to a classmate: API documentation explains the available endpoints and how to use them.
+
+- Dates worked: December 14, 2026
+- Goal: Prepare clear API documentation and deploy the Tower Conquest API to Render.
+- What I built: Configured the live API deployment on Render, added the live API and Swagger documentation links to the README, and added a Deploying to Render section.
+- Evidence: Commit `d3ab45a` — `docs: add Render deployment information`; Pull Request for `feature/deploy` — merged into `main`.
+- Problem I hit: The API documentation and deployment information needed to be checked against the actual live API.
+- How I solved it: Tested the deployed API using Postman, checked the live health endpoint and Swagger UI, and ran `npm run check`. The M and N checks passed.
+- Decision I made and why: Used Render for deployment and OpenAPI with Swagger UI so the API can be accessed, understood, and tested.
+- Changes to my design set: Updated the README with the live API URL, API documentation link, check badge, and Render deployment instructions.
+- What I would explain to a classmate: Deploying an API makes it accessible online, while Swagger UI helps developers understand and test its endpoints.
 
 ## M6 · The SE1 portfolio and the release
 - Dates worked: To be completed
