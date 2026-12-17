@@ -1,143 +1,125 @@
+# Data dictionary
 
-# Tower Conquest – Data Dictionary
+Generated from the database by `npm run docs:dictionary` on 2026-12-17, then described by hand.
 
-This document describes the database tables, columns, data types, constraints, and relationships used in the Tower Conquest API.
+### `answers`
 
-## 1. Users Table
+| Column | Type | Null | Default | Keys and rules | Description |
+|---|---|---|---|---|---|
+| `answer_id` | integer | no | auto number | PK | Unique identifier for each answer. |
+| `player_id` | integer | no |  | FK REFERENCES players(player_id) ON UPDATE CASCADE ON DELETE CASCADE; UNIQUE (answers_player_question_unique) | Identifies the player who submitted the answer. |
+| `question_id` | integer | no |  | FK REFERENCES questions(question_id) ON UPDATE CASCADE ON DELETE CASCADE; UNIQUE (answers_player_question_unique) | Identifies the question being answered. |
+| `choice_id` | integer | no |  | FK REFERENCES choices(choice_id) ON UPDATE CASCADE ON DELETE RESTRICT | Identifies the selected choice. |
+| `is_correct` | boolean | no |  |  | Indicates whether the selected choice is correct. |
+| `points` | integer | no | `0` |  | Stores the points earned for the answer. |
+| `elapsed_ms` | integer | no |  |  | Stores the time taken to answer in milliseconds. |
+| `created_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the answer was created. |
 
-**Table Name:** `users`
+### `choices`
 
-Stores the account information of registered users, including hosts, administrators, and players.
+| Column | Type | Null | Default | Keys and rules | Description |
+|---|---|---|---|---|---|
+| `choice_id` | integer | no | auto number | PK | Unique identifier for each choice. |
+| `question_id` | integer | no |  | FK REFERENCES questions(question_id) ON UPDATE CASCADE ON DELETE CASCADE | Identifies the question associated with the choice. |
+| `choice_text` | character varying(255) | no |  |  | Stores the text of the choice. |
+| `is_correct` | boolean | no | `false` |  | Indicates whether the choice is the correct answer |
+| `position` | integer | no |  |  | Defines the display order of the choice. |
+| `created_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the choice was created. |
 
-| Column | Data Type | Constraints / Default | Description |
-|---|---|---|---|
-| user_id | INTEGER | Primary Key, Auto Increment | Unique user identifier |
-| username | VARCHAR(255) | NOT NULL | User's username |
-| school_id | VARCHAR(20) | NOT NULL, UNIQUE | Unique school identification number |
-| full_name | VARCHAR(100) | NOT NULL | User's complete name |
-| email | VARCHAR(255) | NOT NULL, UNIQUE | User's email address |
-| role | VARCHAR(20) | NOT NULL, DEFAULT 'PLAYER' | User's assigned role |
-| password_hash | VARCHAR(60) | NULL allowed | Hashed user password |
-| created_at | TIMESTAMP | Automatically generated | Date and time the account was created |
+### `game_sessions`
 
-## 2. Question Sets Table
+| Column | Type | Null | Default | Keys and rules | Description |
+|---|---|---|---|---|---|
+| `id` | integer | no | auto number | PK | Unique identifier for each game session record. |
+| `game_id` | integer | no |  | UNIQUE (game_sessions_game_id_user_id_key) | Identifies the game associated with the record. |
+| `user_id` | integer | no |  | UNIQUE (game_sessions_game_id_user_id_key) | Identifies the user associated with the game. |
+| `created_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the record was created. |
+| `updated_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the record was last updated. |
 
-**Table Name:** `question_sets`
+### `game_settings`
 
-Stores question set information created and managed by hosts.
+| Column | Type | Null | Default | Keys and rules | Description |
+|---|---|---|---|---|---|
+| `setting_id` | integer | no | auto number | PK | Unique identifier for each game setting. |
+| `music_volume` | integer | yes | `80` |  | Stores the background music volume level. |
+| `sfx_volume` | integer | yes | `100` |  | Stores the sound effects volume level. |
+| `is_muted` | boolean | yes | `false` |  | Indicates whether game audio is muted. |
+| `created_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the settings were created. |
+| `updated_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the settings were last updated. |
 
-| Column | Data Type | Constraints / Default | Description |
-|---|---|---|---|
-| set_id | INTEGER | Primary Key, Auto Increment | Unique question set identifier |
-| host_id | INTEGER | NOT NULL, Foreign Key | ID of the user who owns the question set |
-| title | VARCHAR(150) | NOT NULL | Title of the question set |
-| subject | VARCHAR(50) | NULL allowed | Subject of the question set |
-| is_public | BOOLEAN | NOT NULL, DEFAULT false | Indicates whether the question set is public |
-| created_at | TIMESTAMP | Automatically generated | Date and time the question set was created |
+### `leaderboard`
 
-## 3. Sessions Table
+| Column | Type | Null | Default | Keys and rules | Description |
+|---|---|---|---|---|---|
+| `id` | integer | no | auto number | PK | Unique identifier for each leaderboard record. |
+| `game_id` | integer | no |  |  | Identifies the game associated with the leaderboard entry. |
+| `user_id` | integer | no |  |  | Identifies the user listed on the leaderboard. |
+| `score` | integer | no | `0` |  | Stores the user's game score. |
+| `created_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the leaderboard record was created. |
+| `updated_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the leaderboard record was last updated. |
 
-**Table Name:** `sessions`
+### `players`
 
-Stores active Tower Conquest game session information, including the host, join code, game status, and tower health.
+| Column | Type | Null | Default | Keys and rules | Description |
+|---|---|---|---|---|---|
+| `player_id` | integer | no | auto number | PK | Unique identifier for each player record. |
+| `session_id` | integer | no |  | FK REFERENCES sessions(session_id) ON UPDATE CASCADE ON DELETE CASCADE; UNIQUE (players_session_user_unique); UNIQUE (players_session_nickname_unique) | Identifies the game session joined by the player. |
+| `user_id` | integer | no |  | FK REFERENCES users(user_id) ON UPDATE CASCADE ON DELETE RESTRICT; UNIQUE (players_session_user_unique) | Identifies the user participating in the session. |
+| `score` | integer | no | `0` |  | Stores the player's current score. |
+| `level` | integer | no | `1` |  | Stores the player's current game level. |
+| `created_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the player joined the session. |
+| `nickname` | character varying(30) | yes |  | UNIQUE (players_session_nickname_unique) | Stores the player's nickname in the session. |
+| `completed` | boolean | no | `false` |  | Indicates whether the player has completed the session. |
 
-| Column | Data Type | Constraints / Default | Description |
-|---|---|---|---|
-| session_id | INTEGER | Primary Key, Auto Increment, NOT NULL | Unique game session identifier |
-| host_id | INTEGER | NOT NULL, Foreign Key | ID of the user hosting the game |
-| question_set_id | INTEGER | NULL allowed, according to the current model | ID of the question set used in the game |
-| join_code | VARCHAR(6) | NOT NULL, UNIQUE | Code used by players to join the session |
-| status | VARCHAR(50) | NOT NULL, DEFAULT 'LOBBY' | Current status of the game session |
-| current_wave | INTEGER | NOT NULL, DEFAULT 1 | Current wave of the game |
-| tower_health | INTEGER | NOT NULL, DEFAULT 100 | Current health of the tower |
-| created_at | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Date and time the session was created |
+### `question_sets`
 
-**Foreign Key:** `host_id` references `users.user_id`.
+| Column | Type | Null | Default | Keys and rules | Description |
+|---|---|---|---|---|---|
+| `set_id` | integer | no | auto number | PK | Unique identifier for each question set. |
+| `host_id` | integer | no |  | FK REFERENCES users(user_id) ON UPDATE CASCADE ON DELETE CASCADE | Identifies the host who created the question set. |
+| `title` | character varying(150) | no |  |  | Stores the title of the question set. |
+| `subject` | character varying(50) | yes |  |  | Stores the subject or topic of the question set. |
+| `is_public` | boolean | no | `false` |  | Indicates whether the question set is available to other users. |
+| `created_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the question set was created. |
+| `picture` | character varying(255) | yes |  |  | Stores the picture associated with the question set. |
 
-**Delete Rule:** RESTRICT.
+### `questions`
 
-**Update Rule:** CASCADE.
+| Column | Type | Null | Default | Keys and rules | Description |
+|---|---|---|---|---|---|
+| `question_id` | integer | no | auto number | PK | Unique identifier for each question. |
+| `set_id` | integer | no |  | Identifies the question set that contains the question. | Identifies the question set that contains the question. |
+| `question_text` | text | no |  |  | Stores the text or content of the question. |
+| `position` | integer | no |  |  | Defines the display order of the question in the set. |
+| `created_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the question was created.|
 
-## 4. Players Table
+### `sessions`
 
-**Table Name:** `players`
+| Column | Type | Null | Default | Keys and rules | Description |
+|---|---|---|---|---|---|
+| `session_id` | integer | no | auto number | PK | Unique identifier for each game session. |
+| `host_id` | integer | no |  | FK REFERENCES users(user_id) ON UPDATE CASCADE ON DELETE RESTRICT | Identifies the host who manages the session. |
+| `join_code` | character varying(6) | no |  | UNIQUE (sessions_join_code_key) | Stores the unique code players use to join the session. |
+| `status` | character varying(50) | no | `'LOBBY'` |  | Stores the current status of the game session. |
+| `current_wave` | integer | no | `1` |  | Stores the current wave of the game. |
+| `tower_health` | integer | no | `100` |  | Stores the tower's remaining health. |
+| `created_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the game session was created. |
+| `question_set_id` | integer | yes |  | FK REFERENCES question_sets(set_id) ON UPDATE CASCADE ON DELETE RESTRICT | Identifies the question set assigned to the session. |
+| `ended_at` | timestamp with time zone | yes |  |  | Records when the game session ended. |
+| `question_started_at` | timestamp with time zone | yes |  |  | Records when the current question started. |
+| `current_position` | integer | yes |  |  | Stores the position of the current question in the session. |
 
-Stores player information and game progress for each session.
+### `users`
 
-| Column | Data Type | Constraints / Default | Description |
-|---|---|---|---|
-| player_id | INTEGER | Primary Key, Auto Increment | Unique player record identifier |
-| user_id | INTEGER | NOT NULL, Foreign Key | ID of the registered user |
-| session_id | INTEGER | NOT NULL, Foreign Key | ID of the game session joined |
-| nickname | VARCHAR(30) | NULL allowed | Player's nickname in the game |
-| score | INTEGER | NOT NULL, DEFAULT 0 | Player's current score |
-| level | INTEGER | NOT NULL, DEFAULT 1 | Player's current level |
-| created_at | TIMESTAMP | Automatically generated | Date and time the player record was created |
+| Column | Type | Null | Default | Keys and rules | Description |
+|---|---|---|---|---|---|
+| `user_id` | integer | no | auto number | PK | Unique identifier for each user. |
+| `username` | character varying(255) | no |  |  | Stores the user's username for login and identification. |
+| `full_name` | character varying(255) | yes |  |  | Stores the user's complete name. |
+| `email` | character varying(255) | yes |  |  | Stores the user's email address. |
+| `school_id` | character varying(255) | yes |  |  | Stores the user's school identification number. |
+| `role` | character varying(255) | yes |  |  | Stores the user's assigned role in the system. |
+| `created_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the user account was created. |
+| `updated_at` | timestamp with time zone | no | `CURRENT_TIMESTAMP` |  | Records when the user account was last updated. |
+| `password_hash` | character varying(60) | yes |  |  | Stores the hashed password used for authentication. |
 
-## 5. Game Sessions Table (Legacy)
-
-**Table Name:** `game_sessions`
-
-This is an older table retained in the database. The updated Tower Conquest API uses the `sessions` table instead.
-
-| Column | Data Type | Constraints / Default | Description |
-|---|---|---|---|
-| id | INTEGER | Primary Key, Auto Increment, NOT NULL | Unique record identifier |
-| game_id | INTEGER | NOT NULL | Game identifier |
-| user_id | INTEGER | NOT NULL | User identifier |
-| created_at | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Record creation date |
-| updated_at | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Last update date |
-
-**Unique Constraint:** The combination of `game_id` and `user_id` must be unique.
-
-This prevents duplicate entries for the same user and game.
-
-## 6. Leaderboard Table
-
-**Table Name:** `leaderboard`
-
-Stores the scores of users in each game.
-
-| Column | Data Type | Constraints / Default | Description |
-|---|---|---|---|
-| id | INTEGER | Primary Key, Auto Increment, NOT NULL | Unique leaderboard record identifier |
-| game_id | INTEGER | NOT NULL | Game identifier |
-| user_id | INTEGER | NOT NULL | User identifier |
-| score | INTEGER | NOT NULL, DEFAULT 0 | User's game score |
-| created_at | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Record creation date |
-| updated_at | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Last update date |
-
-## 7. Game Settings Table
-
-**Table Name:** `game_settings`
-
-Stores the audio and sound settings of the game.
-
-| Column | Data Type | Constraints / Default | Description |
-|---|---|---|---|
-| setting_id | INTEGER | Primary Key, Auto Increment, NOT NULL | Unique settings record identifier |
-| music_volume | INTEGER | DEFAULT 80 | Background music volume |
-| sfx_volume | INTEGER | DEFAULT 100 | Sound effects volume |
-| is_muted | BOOLEAN | DEFAULT false | Indicates whether game audio is muted |
-| created_at | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Record creation date |
-| updated_at | TIMESTAMP | NOT NULL, DEFAULT CURRENT_TIMESTAMP | Last update date |
-
-## 8. Table Relationships
-
-The database uses the following relationships:
-
-- One user can create many question sets.
-- One user can host many game sessions.
-- One question set can be used in many game sessions.
-- One game session can have many players.
-- One user can have many player records.
-- The `game_sessions` legacy table has a unique combination of `game_id` and `user_id`.
-
-## 9. Database Information
-
-- **Database Management System:** PostgreSQL
-- **ORM:** Sequelize
-- **Backend:** Node.js and Express.js
-- **Primary Keys:** Automatically generated integer IDs
-- **Timestamps:** Tables use `created_at` to record creation dates.
-- **Updated Timestamps:** Some tables also use `updated_at` to record the last update date.
