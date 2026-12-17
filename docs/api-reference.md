@@ -1,200 +1,72 @@
-# Tower Conquest API Reference
+# API reference: Tower Conquest API 1.0.0
 
-## 1. Overview
+Generated from `src/docs/openapi.yaml` by `npm run docs:api`. Base URL: `/api/v1`. Try every endpoint in Swagger UI at `/api/v1/docs/`.
 
-The Tower Conquest API is a RESTful API built using Node.js, Express.js, Sequelize, and PostgreSQL. It handles user authentication, question sets, game sessions, players, and game results.
+Every error answers `{ "error": { "code": "...", "message": "..." } }`. "Login" means the header `Authorization: Bearer <token>`.
 
-**Base URL (Local):**
+## Hub Contract
 
-`http://localhost:3001/api/v1`
+| Method | Path | What it does | Needs | Answers |
+|---|---|---|---|---|
+| GET | `/health` | Check API and database health | nothing | 200, 503 |
+| GET | `/game-info` | Get game information for the Hub | nothing | 200 |
+| GET | `/results` | Get finished games, players, and podium results | X-Hub-Key | 200, 400, 401 |
 
-**API Format:** JSON
+## Accounts
 
-## 2. Authentication
+| Method | Path | What it does | Needs | Answers |
+|---|---|---|---|---|
+| POST | `/auth/register` | Register a PLAYER account | nothing | 201, 400, 409 |
+| POST | `/auth/login` | Log in with school ID and password | nothing | 200, 400, 401 |
+| GET | `/auth/me` | Get the currently authenticated account | login | 200, 401 |
+| GET | `/users` | List all registered users | login | 200, 401, 403 |
+| PATCH | `/users/{id}/role` | Update a user's role | login | 200, 400, 401, 403, 404 |
 
-Protected endpoints use JSON Web Tokens (JWT).
+## Question Sets
 
-Include the access token in the request header:
+| Method | Path | What it does | Needs | Answers |
+|---|---|---|---|---|
+| GET | `/question-sets` | List question sets | login | 200, 400, 401, 403 |
+| POST | `/question-sets` | Create a question set | login | 201, 400, 401, 403 |
+| GET | `/question-sets/{id}` | Get a question set by ID | login | 200, 400, 401, 403, 404 |
+| PATCH | `/question-sets/{id}` | Update a question set | login | 200, 400, 401, 403, 404 |
+| DELETE | `/question-sets/{id}` | Delete a question set | login | 204, 401, 403, 404 |
+| PUT | `/question-sets/{id}/cover` | Upload or replace a question set cover | login | 200, 400, 401, 403, 404 |
 
-`Authorization: Bearer <your_access_token>`
+## Questions
 
-Some endpoints require a specific user role, such as HOST or ADMIN.
+| Method | Path | What it does | Needs | Answers |
+|---|---|---|---|---|
+| GET | `/question-sets/{id}/questions` | List questions in a question set | login | 200, 400, 401, 403, 404 |
+| POST | `/question-sets/{id}/questions` | Add a question to a question set | login | 201, 400, 401, 403, 404 |
+| PATCH | `/question-sets/{id}/questions/{questionId}` | Update a question and/or its choices | login | 200, 400, 401, 403, 404 |
+| DELETE | `/question-sets/{id}/questions/{questionId}` | Delete a question from a question set | login | 204, 400, 401, 403, 404 |
 
-The Results endpoint uses a separate Hub key:
+## Sessions
 
-`X-Hub-Key: <your_hub_key>`
+| Method | Path | What it does | Needs | Answers |
+|---|---|---|---|---|
+| POST | `/sessions` | Create a new game session | login | 201, 400, 401, 403 |
+| GET | `/sessions/{code}` | Get a game session by join code | nothing | 200, 400, 404 |
+| PATCH | `/sessions/{code}` | Update a game session status or current position | login | 200, 400, 401, 403, 404 |
+| GET | `/sessions/{code}/question` | Get the current question for a game session | nothing | 200, 400, 404 |
 
-## 3. Authentication Endpoints
+## Answers
 
-### POST /auth/register
+| Method | Path | What it does | Needs | Answers |
+|---|---|---|---|---|
+| POST | `/sessions/{code}/answers` | Submit an answer to the current game question | login | 201, 400, 401, 404, 409 |
 
-Registers a new user account.
+## Leaderboard
 
-**Request Body:** Depends on the registration validator.
+| Method | Path | What it does | Needs | Answers |
+|---|---|---|---|---|
+| GET | `/sessions/{code}/leaderboard` | Get the leaderboard for a game session | nothing | 200, 400, 404 |
 
-**Success Response:** Returns the newly registered account.
+## Players
 
-### POST /auth/login
+| Method | Path | What it does | Needs | Answers |
+|---|---|---|---|---|
+| GET | `/sessions/{code}/players` | List players in a game session | nothing | 200, 400, 404 |
+| POST | `/sessions/{code}/players` | Join a game session as a player | login | 200, 201, 400, 401, 404 |
 
-Authenticates a user and provides an access token.
-
-**Request Body:** Depends on the login validator.
-
-**Success Response:** Returns authentication information and a token.
-
-### GET /auth/me
-
-Retrieves information about the currently authenticated user.
-
-**Authentication:** Required.
-
-**Success Response:** Returns the current user's account information.
-
-## 4. Health and Game Information
-
-### GET /health
-
-Checks whether the API is running.
-
-**Authentication:** Not required.
-
-### GET /game-info
-
-Retrieves information about the Tower Conquest game.
-
-**Authentication:** Not required.
-
-## 5. Results Endpoint
-
-### GET /results
-
-Retrieves completed game results for the Library Game Hub.
-
-**Authentication:** Requires the `X-Hub-Key` header.
-
-## 6. Question Set Endpoints
-
-All question set endpoints require an authenticated HOST or ADMIN account.
-
-### GET /question-sets
-
-Retrieves the list of question sets.
-
-### POST /question-sets
-
-Creates a new question set.
-
-**Request Body:** Must follow the question set creation validator.
-
-### GET /question-sets/:id
-
-Retrieves a specific question set using its ID.
-
-### PATCH /question-sets/:id
-
-Updates an existing question set.
-
-**Request Body:** Must follow the question set update validator.
-
-### DELETE /question-sets/:id
-
-Deletes a question set using its ID.
-
-## 7. Game Session Endpoints
-
-### POST /sessions
-
-Creates a new game session.
-
-**Authentication:** HOST or ADMIN required.
-
-**Request Body:** Includes the question set ID according to the session validator.
-
-### GET /sessions/:code
-
-Retrieves a game session using its join code.
-
-**Authentication:** Not required.
-
-### PATCH /sessions/:code
-
-Updates the status of a game session.
-
-**Authentication:** HOST or ADMIN required.
-
-**Request Body:** Must follow the session status validator.
-
-## 8. Player Endpoints
-
-### POST /sessions/:code/players
-
-Allows an authenticated user to join a game session.
-
-**Authentication:** Required.
-
-**Request Body:** Must follow the player join validator.
-
-### GET /sessions/:code/players
-
-Retrieves the players in a game session.
-
-**Authentication:** Not required.
-
-## 9. User Management Endpoints
-
-All user management endpoints require an authenticated ADMIN account.
-
-### GET /users
-
-Retrieves the list of registered users.
-
-### PATCH /users/:id/role
-
-Updates the role of a specific user.
-
-**Authentication:** ADMIN required.
-
-**Request Body:** Must follow the role validation rules.
-
-## 10. Endpoint Summary
-
-| Method | Endpoint | Access |
-|---|---|---|
-| POST | /auth/register | Public |
-| POST | /auth/login | Public |
-| GET | /auth/me | Authenticated |
-| GET | /health | Public |
-| GET | /game-info | Public |
-| GET | /results | Hub Key |
-| GET | /question-sets | HOST / ADMIN |
-| POST | /question-sets | HOST / ADMIN |
-| GET | /question-sets/:id | HOST / ADMIN |
-| PATCH | /question-sets/:id | HOST / ADMIN |
-| DELETE | /question-sets/:id | HOST / ADMIN |
-| POST | /sessions | HOST / ADMIN |
-| GET | /sessions/:code | Public |
-| PATCH | /sessions/:code | HOST / ADMIN |
-| POST | /sessions/:code/players | Authenticated |
-| GET | /sessions/:code/players | Public |
-| GET | /users | ADMIN |
-| PATCH | /users/:id/role | ADMIN |
-
-## 11. API Documentation
-
-Interactive API documentation is available through Swagger UI.
-
-**Local Swagger URL:**
-
-`http://localhost:3001/api/v1/docs/`
-
-OpenAPI JSON specification:
-
-`http://localhost:3001/api/v1/openapi.json`
-
-## 12. Notes
-
-- All request and response bodies use JSON where applicable.
-- Protected endpoints require valid authentication.
-- Role-based access is enforced by the API middleware.
-- Request validation is applied to endpoints that accept validated parameters or request bodies.
-- Exact request fields and response structures are defined by the corresponding validators, controllers, and OpenAPI specification.

@@ -14,69 +14,99 @@ SE1 covers the backend API, database, authentication, validation, testing, and A
 
 ![Architecture](diagrams/architecture.png)
 
-A request enters the Express application and passes through middleware such as JSON parsing, CORS, and request logging. It is then directed to the appropriate route. Depending on the endpoint, authentication and role checks, validation, controllers, services, repositories, and models handle the request. The application returns a response through the error-handling middleware when needed.
+Tower Conquest uses a layered backend architecture built with Node.js, Express 5, Sequelize, and PostgreSQL. The application is organized into separate folders for routing, middleware, validation, controllers, services, repositories, and database models.
+
+The API starts through src/server.js, which loads the environment configuration and starts the Express application. The application setup is handled by src/app.js, where middleware such as Morgan, Helmet, JSON parsing, and CORS is configured.
+
+Incoming requests are directed through the route modules under /api/v1. Public endpoints are registered before the current-user middleware. Other routes use JWT-based authentication and role-based authorization where required. Request validation is performed before requests reach the relevant controllers.
+
+Controllers handle HTTP requests and responses, while services contain application rules and business logic. Repositories handle database queries using Sequelize models. The models define the database tables and their relationships.
+
+Errors are handled by centralized error-handling middleware, which returns consistent JSON error responses. The application also provides OpenAPI documentation through Swagger UI.
 
 | Layer | Folder | Responsibility | Never |
 |---|---|---|---|
-| Routes | `src/routes` | Defines API endpoints and connects middleware to controllers. | Contain database queries or business logic. |
-| Validators | `src/validators` | Checks request data before it reaches the controller. | Handle database operations. |
-| Controllers | `src/controllers` | Receives requests, calls the required service, and sends responses. | Contain large amounts of business logic. |
-| Services | `src/services` | Handles application rules and business logic. | Directly handle Express response objects. |
-| Repositories | `src/repositories` | Handles database access and queries. | Handle HTTP request and response objects. |
-| Models | `src/models` | Defines database tables, fields, and model associations using Sequelize. | Handle API routes or user interface logic. |
+| Application | `src/app.js, src/server.js` | Configures the Express application, middleware, routes, and server startup. | Contain the main database business rules. |
+| Routes | `src/routes` | Defines API endpoints and connects routes to middleware and controllers. | Contain database queries or extensive business logic. |
+| Middlewares | `src/middlewares` | Handles authentication, request validation, not-found responses, and centralized error handling. | Replace application business logic. |
+| Validators | `src/validators` | Validates incoming request data using express-validator.| Perform database operations. |
+| Controllers | `src/controllers` | Handles HTTP requests and responses and coordinates with services. | Contain extensive business logic or direct database queries. |
+| Services | `src/services` | Implements application rules and coordinates application operations. | Directly handle Express response objects. |
+| Repositories | `src/repositories` | Handles database queries and data access using Sequelize models. | Handle HTTP request and response objects. |
+| Models | `src/models` | Defines database tables, fields, and Sequelize relationships. | Handle API routes or user interface logic. |
+|Security | `src/security` | Handles password hashing and JWT token operations. | Expose password hashes or secret values in API responses.|
+|Configuration | `src/config` | Manages environment settings and database configuration. | Store exposed credentials in source code.|
+|Errors | `src/errors` | Defines application errors and maps database constraint errors to API responses. | Expose internal server details to API clients.|
+
+The database uses seven Sequelize models: User, QuestionSet, GameSession, Player, Question, Choice, and Answer. Their associations define the relationships used by the application.
+
+This architecture separates the responsibilities of each component, making the backend easier to maintain, test, and extend.
 
 ## 3. Data
 
-The database contains seven tables: `users`, `question_sets`, `sessions`, `players`, `game_sessions`, `game_settings`, and `leaderboard`.
+The database contains ten tables: users, question_sets, questions, choices, sessions, players, answers, game_sessions, game_settings, and leaderboard.
 
-See the [Data Dictionary](data-dictionary.md) for the table fields, descriptions, and relationships.
+The current game workflow uses the users, question_sets, questions, choices, sessions, players, and answers tables. The game_sessions table is retained as a legacy table and is no longer used by the current game session workflow.
+
+See the Data Dictionary for the table fields, descriptions, and database constraints.
 
 ![ERD](diagrams/erd.png)
 
-The database uses constraints to protect data consistency. These include unique constraints for account identifiers and join codes, and a unique constraint on `game_sessions` for the `game_id` and `user_id` combination to prevent one account from taking multiple seats in the same game.
+The database uses primary keys, foreign keys, and unique constraints to maintain data consistency. These include unique session join codes, unique player nicknames within a session, and a unique constraint on the combination of player_id and question_id in the answers table to prevent duplicate answers.
 
-Foreign-key relationships connect related records. Database constraint errors are handled through `src/errors/constraint-map.js` so that database errors can be translated into consistent API errors.
+Foreign-key relationships connect related records and define how changes or deletions affect dependent records. Database constraint errors are handled through src/errors/constraint-map.js to provide consistent API error responses.
 
 ## 4. Security
 
 | Concern | Decision |
 |---|---|
-| Passwords | Passwords are stored as bcrypt hashes. Plain-text passwords and password hashes are not included in normal account responses. |
-| Login and tokens | Users log in through the authentication endpoints and receive a JWT for protected requests. |
-| Roles | The API uses role-based access control. Protected routes check whether the authenticated user has the required role, such as HOST or ADMIN. |
-| Input | Validators check request data before it is processed by the application. |
-| Your game's trust boundary | The server checks account identity, roles, session information, and submitted data instead of trusting the client to decide these values. |
-| Browsers (CORS) | CORS uses the configured `CORS_ORIGINS` environment variable to allow approved frontend origins. |
-| The Hub | The `/results` endpoint requires the `X-Hub-Key` header to authorize access to game results. |
+| Passwords | Passwords are hashed using bcrypt before they are stored in the database. |
+| Authentication | Users log in through the authentication endpoints and receive a JWT for protected requests. |
+| Authorization | Protected routes use role-based access control to check whether the authenticated user has the required role, such as HOST or ADMIN. |
+| Input validation | Request data is validated before it is processed by the application. |
+| Trust boundary | The server verifies account identity, roles, session information, and submitted data instead of relying on client-provided values. |
+| CORS | CORS uses the `CORS_ORIGINS` environment variable to allow approved frontend origins. |
+| Library Game Hub | The `/results` endpoint requires the `X-Hub-Key` header to authorize access to game results. |
 
-The JWT secret and other sensitive configuration values are stored in environment variables and must not be committed to the repository.
+The JWT secret, database credentials, and other sensitive configuration values are stored in environment variables and must not be committed to the repository.
 
 ## 5. Quality
 
-The project has 27 passing Jest tests across five test files. The tests include unit tests using Jest mocks and HTTP tests using Supertest.
+The project has 94 passing Jest tests across 16 test files. The tests include unit tests using Jest mocks and HTTP tests using Supertest.
 
-The measured line coverage is 60.56%.
+The measured line coverage is 89.79%.
 
-The Postman collection contains 57 requests. The latest automatic check reported 14 failed requests, mainly because some protected question-set requests returned 401 Unauthorized.
+The Postman collection contains 92 requests and 61 tests. The latest automatic check confirmed that all 92 requests passed on a fresh database.
 
-The latest `npm run check` result was 47 passed and 5 failed. The remaining failures include Postman authentication, completing a game through the collection, the live API URL, and documentation requirements.
+The latest `npm run check` result was 53 passed and 1 failed. The remaining failure is caused by unfinished descriptions in `docs/data-dictionary.md`.
 
-These results show that testing and verification are still in progress.
+The automatic check also verified the database migrations, seed data, authentication, game workflow, CORS configuration, OpenAPI documentation, and live Render API.
 
 ## 6. Deployment
 
-The project is prepared for deployment as a Render web service with a PostgreSQL database.
+The Tower Conquest API is deployed as a Render web service with a hosted PostgreSQL database.
 
-The application uses environment variables for database settings, authentication secrets, CORS configuration, and other required values. The deployed service must use its assigned hosting port and connect to the hosted PostgreSQL database.
+Live API:
 
-**Deployment status:** Not yet deployed. The production API address and final start command will be added after deployment and verification.
+https://tower-conquest-student.onrender.com/api/v1
 
-A free hosting plan may have resource and availability limits. The first request may take longer if the service needs to start after being inactive.
+API Documentation:
+
+https://tower-conquest-student.onrender.com/api/v1/docs/
+
+The application uses environment variables for database configuration, authentication secrets, CORS settings, and other required values. Sensitive configuration values are not committed to the repository.
+
+The deployed service uses the configured start command and connects to the hosted PostgreSQL database.
+
+The free hosting plan may have resource and availability limits. The service may take longer to respond when starting after a period of inactivity.s
 
 ## 7. Decisions and Their Reasons
 
-| Decision | Reason | Alternative Not Taken |
+| Decision | Reason | Cost Accepted |
 |---|---|---|
-| Use PostgreSQL with Sequelize | Provides structured relational data and model associations. | Store all game data in separate unstructured files. |
-| Use bcrypt and JWT authentication | Protects passwords and supports authenticated API requests. | Store plain-text passwords or rely on an unverified client identity. |
-| Use OpenAPI and Swagger UI | Makes API endpoints easier to understand, review, and test. | Document endpoints only through informal notes. |
+| Use PostgreSQL with Sequelize | Provides structured relational data and model associations. | Requires database configuration and migration management. |
+| Use bcrypt and JWT authentication | Protects user passwords and supports authenticated API requests. | Requires secure secret management and token handling. |
+| Use Express 5 with a layered architecture | Separates routes, controllers, services, repositories, and models for easier maintenance. | Requires more files and organized coordination between layers. |
+| Use OpenAPI and Swagger UI | Makes API endpoints easier to understand, review, and test. | Requires keeping the API documentation updated. |
+| Use Render with hosted PostgreSQL | Makes the API accessible online without maintaining a personal server. | The free hosting plan may sleep after inactivity and may have resource limits. |
+| Use Postman and Jest for testing | Helps verify API behavior, authentication, and game workflows. | Requires time to maintain test cases and collections.
